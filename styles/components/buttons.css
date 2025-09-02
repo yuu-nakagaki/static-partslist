@@ -1,0 +1,617 @@
+/* ==========================================
+   ボタンコンポーネント
+   ========================================== */
+
+/* ベースボタンスタイル */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-base);
+  background: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.btn:disabled,
+.btn.btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ボタンサイズ */
+.btn--sm {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+.btn--lg {
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+.btn--xl {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: var(--font-size-xl);
+}
+
+/* ボタンの幅 */
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* プライマリボタン */
+.btn--primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.btn--primary:hover,
+.btn--primary:focus {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.btn--primary:active {
+  background-color: var(--color-primary-dark);
+  transform: translateY(1px);
+}
+
+/* セカンダリボタン */
+.btn--secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text-white);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus {
+  background-color: #5a6268;
+  border-color: #545b62;
+}
+
+.btn--secondary:active {
+  background-color: #545b62;
+  transform: translateY(1px);
+}
+
+/* 成功ボタン */
+.btn--success {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-text-white);
+}
+
+.btn--success:hover,
+.btn--success:focus {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.btn--success:active {
+  background-color: #1e7e34;
+  transform: translateY(1px);
+}
+
+/* 危険ボタン */
+.btn--danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-text-white);
+}
+
+.btn--danger:hover,
+.btn--danger:focus {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.btn--danger:active {
+  background-color: #bd2130;
+  transform: translateY(1px);
+}
+
+/* 警告ボタン */
+.btn--warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-text-primary);
+}
+
+.btn--warning:hover,
+.btn--warning:focus {
+  background-color: #e0a800;
+  border-color: #d39e00;
+  color: var(--color-text-primary);
+}
+
+.btn--warning:active {
+  background-color: #d39e00;
+  transform: translateY(1px);
+}
+
+/* 情報ボタン */
+.btn--info {
+  background-color: var(--color-info);
+  border-color: var(--color-info);
+  color: var(--color-text-white);
+}
+
+.btn--info:hover,
+.btn--info:focus {
+  background-color: #138496;
+  border-color: #117a8b;
+}
+
+.btn--info:active {
+  background-color: #117a8b;
+  transform: translateY(1px);
+}
+
+/* ライトボタン */
+.btn--light {
+  background-color: var(--color-light);
+  border-color: var(--color-light);
+  color: var(--color-text-primary);
+}
+
+.btn--light:hover,
+.btn--light:focus {
+  background-color: #e2e6ea;
+  border-color: #dae0e5;
+}
+
+.btn--light:active {
+  background-color: #dae0e5;
+  transform: translateY(1px);
+}
+
+/* ダークボタン */
+.btn--dark {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-text-white);
+}
+
+.btn--dark:hover,
+.btn--dark:focus {
+  background-color: #23272b;
+  border-color: #1d2124;
+}
+
+.btn--dark:active {
+  background-color: #1d2124;
+  transform: translateY(1px);
+}
+
+/* アウトラインボタン */
+.btn--outline-primary {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--outline-primary:hover,
+.btn--outline-primary:focus {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.btn--outline-secondary {
+  background-color: transparent;
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.btn--outline-secondary:hover,
+.btn--outline-secondary:focus {
+  background-color: var(--color-secondary);
+  color: var(--color-text-white);
+}
+
+.btn--outline-success {
+  background-color: transparent;
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.btn--outline-success:hover,
+.btn--outline-success:focus {
+  background-color: var(--color-success);
+  color: var(--color-text-white);
+}
+
+.btn--outline-danger {
+  background-color: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn--outline-danger:hover,
+.btn--outline-danger:focus {
+  background-color: var(--color-danger);
+  color: var(--color-text-white);
+}
+
+.btn--outline-warning {
+  background-color: transparent;
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.btn--outline-warning:hover,
+.btn--outline-warning:focus {
+  background-color: var(--color-warning);
+  color: var(--color-text-primary);
+}
+
+.btn--outline-info {
+  background-color: transparent;
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+
+.btn--outline-info:hover,
+.btn--outline-info:focus {
+  background-color: var(--color-info);
+  color: var(--color-text-white);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: var(--color-light);
+  color: var(--color-light);
+}
+
+.btn--outline-light:hover,
+.btn--outline-light:focus {
+  background-color: var(--color-light);
+  color: var(--color-text-primary);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  border-color: var(--color-dark);
+  color: var(--color-dark);
+}
+
+.btn--outline-dark:hover,
+.btn--outline-dark:focus {
+  background-color: var(--color-dark);
+  color: var(--color-text-white);
+}
+
+/* ゴーストボタン（枠線なし） */
+.btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus {
+  background-color: var(--color-bg-light);
+  color: var(--color-primary-dark);
+}
+
+.btn--ghost:active {
+  background-color: var(--color-border);
+}
+
+/* ソフトボタン（薄い背景色） */
+.btn--soft-primary {
+  background-color: rgba(0, 123, 255, 0.1);
+  border-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn--soft-primary:hover,
+.btn--soft-primary:focus {
+  background-color: rgba(0, 123, 255, 0.2);
+  color: var(--color-primary-dark);
+}
+
+.btn--soft-success {
+  background-color: rgba(40, 167, 69, 0.1);
+  border-color: transparent;
+  color: var(--color-success);
+}
+
+.btn--soft-success:hover,
+.btn--soft-success:focus {
+  background-color: rgba(40, 167, 69, 0.2);
+  color: #1e7e34;
+}
+
+.btn--soft-danger {
+  background-color: rgba(220, 53, 69, 0.1);
+  border-color: transparent;
+  color: var(--color-danger);
+}
+
+.btn--soft-danger:hover,
+.btn--soft-danger:focus {
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #bd2130;
+}
+
+.btn--soft-warning {
+  background-color: rgba(255, 193, 7, 0.1);
+  border-color: transparent;
+  color: var(--color-warning);
+}
+
+.btn--soft-warning:hover,
+.btn--soft-warning:focus {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: #d39e00;
+}
+
+.btn--soft-info {
+  background-color: rgba(23, 162, 184, 0.1);
+  border-color: transparent;
+  color: var(--color-info);
+}
+
+.btn--soft-info:hover,
+.btn--soft-info:focus {
+  background-color: rgba(23, 162, 184, 0.2);
+  color: #117a8b;
+}
+
+/* 角丸スタイル */
+.btn--rounded {
+  border-radius: var(--border-radius-lg);
+}
+
+.btn--pill {
+  border-radius: var(--border-radius-full);
+}
+
+.btn--square {
+  border-radius: 0;
+}
+
+/* アイコンボタン */
+.btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--border-radius-base);
+}
+
+.btn--icon.btn--sm {
+  width: 32px;
+  height: 32px;
+}
+
+.btn--icon.btn--lg {
+  width: 48px;
+  height: 48px;
+}
+
+.btn--icon.btn--xl {
+  width: 56px;
+  height: 56px;
+}
+
+.btn--icon.btn--pill {
+  border-radius: 50%;
+}
+
+/* ローディングスタイル */
+.btn--loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn--loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: btn-spin 1s linear infinite;
+}
+
+.btn--loading.btn--sm::after {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-width: 1px;
+}
+
+.btn--loading.btn--lg::after {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-width: 3px;
+}
+
+@keyframes btn-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ボタングループ */
+.btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.btn-group > .btn {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.btn-group > .btn:not(:first-child) {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group > .btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-group > .btn:hover,
+.btn-group > .btn:focus {
+  z-index: 1;
+}
+
+/* ボタングループ - 垂直 */
+.btn-group-vertical {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+.btn-group-vertical > .btn {
+  width: 100%;
+}
+
+.btn-group-vertical > .btn:not(:first-child) {
+  margin-top: -1px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.btn-group-vertical > .btn:not(:last-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* フローティングアクションボタン */
+.btn--fab {
+  position: fixed;
+  bottom: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  padding: 0;
+}
+
+.btn--fab:hover {
+  box-shadow: 0 8px 25px -5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ドロップシャドウボタン */
+.btn--shadow {
+  box-shadow: var(--shadow-base);
+}
+
+.btn--shadow:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+.btn--shadow:active {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(0);
+}
+
+/* グラデーションボタン */
+.btn--gradient-primary {
+  background: linear-gradient(45deg, var(--color-primary), var(--color-primary-light));
+  border: none;
+  color: var(--color-text-white);
+}
+
+.btn--gradient-primary:hover,
+.btn--gradient-primary:focus {
+  background: linear-gradient(45deg, var(--color-primary-dark), var(--color-primary));
+}
+
+.btn--gradient-success {
+  background: linear-gradient(45deg, var(--color-success), #34ce57);
+  border: none;
+  color: var(--color-text-white);
+}
+
+.btn--gradient-success:hover,
+.btn--gradient-success:focus {
+  background: linear-gradient(45deg, #1e7e34, var(--color-success));
+}
+
+.btn--gradient-danger {
+  background: linear-gradient(45deg, var(--color-danger), #e74c3c);
+  border: none;
+  color: var(--color-text-white);
+}
+
+.btn--gradient-danger:hover,
+.btn--gradient-danger:focus {
+  background: linear-gradient(45deg, #bd2130, var(--color-danger));
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .btn--fab {
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+  }
+  
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .btn-group > .btn:not(:first-child) {
+    margin-left: 0;
+    margin-top: -1px;
+    border-radius: 0;
+  }
+  
+  .btn-group > .btn:first-child {
+    border-top-left-radius: var(--border-radius-base);
+    border-top-right-radius: var(--border-radius-base);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  
+  .btn-group > .btn:last-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: var(--border-radius-base);
+    border-bottom-right-radius: var(--border-radius-base);
+  }
+}

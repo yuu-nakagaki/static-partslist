@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>静的サイト用パーツライブラリ</title>
+    <meta name="description" content="HTML、CSS、JavaScriptのみで構築された、ウェブサイト制作でよく使用する汎用的なUIコンポーネント集">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">静的サイト用パーツライブラリ</h1>
+            <p class="header__description">
+                コピー&ペーストで使える実用的なUIコンポーネント集
+            </p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav__container">
+            <button class="nav__toggle" aria-label="メニューを開く" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a href="#navigation" class="nav__link">ナビゲーション</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#forms" class="nav__link">フォーム要素</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#layout" class="nav__link">レイアウト</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#interactive" class="nav__link">インタラクティブ</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#media" class="nav__link">メディア</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#feedback" class="nav__link">フィードバック</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="main__container">
+            <section class="intro">
+                <h2 class="intro__title">このライブラリについて</h2>
+                <p class="intro__text">
+                    静的サイト構築時に頻繁に使用するUIパーツをまとめたライブラリです。
+                    各パーツはシンプルで実用的な実装を心がけ、コピー&ペーストで簡単に利用できます。
+                </p>
+                <div class="intro__features">
+                    <div class="feature">
+                        <h3 class="feature__title">軽量</h3>
+                        <p class="feature__text">外部ライブラリ不要</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">レスポンシブ</h3>
+                        <p class="feature__text">モバイル対応済み</p>
+                    </div>
+                    <div class="feature">
+                        <h3 class="feature__title">アクセシブル</h3>
+                        <p class="feature__text">アクセシビリティ配慮</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="navigation" class="category">
+                <h2 class="category__title">ナビゲーション</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">ナビゲーションコンポーネント</h3>
+                        <p class="component-card__description">ドロップダウンメニュー、タブ、パンくず、ページネーション</p>
+                        <a href="examples/navigation.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="forms" class="category">
+                <h2 class="category__title">フォーム要素</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">ボタンコンポーネント</h3>
+                        <p class="component-card__description">各種スタイルのボタン、ローディング、グループ化</p>
+                        <a href="examples/buttons.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                    <div class="component-card">
+                        <h3 class="component-card__title">フォーム要素</h3>
+                        <p class="component-card__description">入力フィールド、チェックボックス、ラジオボタン、セレクト</p>
+                        <a href="examples/forms.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="layout" class="category">
+                <h2 class="category__title">レイアウト</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">レイアウトコンポーネント</h3>
+                        <p class="component-card__description">カード、グリッドシステム、テーブル、リスト</p>
+                        <a href="examples/layout.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="interactive" class="category">
+                <h2 class="category__title">インタラクティブ要素</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">インタラクティブコンポーネント</h3>
+                        <p class="component-card__description">モーダル、アコーディオン、ツールチップ、プログレスバー</p>
+                        <a href="examples/interactive.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="media" class="category">
+                <h2 class="category__title">メディア</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">画像ギャラリー</h3>
+                        <p class="component-card__description">ライトボックス機能付きギャラリー</p>
+                        <a href="examples/gallery.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                    <div class="component-card">
+                        <h3 class="component-card__title">カルーセル</h3>
+                        <p class="component-card__description">画像・コンテンツスライダー</p>
+                        <a href="examples/carousel.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                    <div class="component-card">
+                        <h3 class="component-card__title">動画プレイヤー</h3>
+                        <p class="component-card__description">カスタムコントロール付きプレイヤー</p>
+                        <a href="examples/video.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feedback" class="category">
+                <h2 class="category__title">フィードバック</h2>
+                <div class="component-grid">
+                    <div class="component-card">
+                        <h3 class="component-card__title">フィードバック要素</h3>
+                        <p class="component-card__description">アラート、トースト、ローディング、バッジ、スケルトン</p>
+                        <a href="examples/feedback.html" class="component-card__link">サンプルを見る</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                &copy; 2024 静的サイト用パーツライブラリ - コピー&ペーストで使える実用的なUIコンポーネント
+            </p>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>

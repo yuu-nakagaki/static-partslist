@@ -1,0 +1,725 @@
+/* ==========================================
+   レイアウトコンポーネント
+   ========================================== */
+
+/* カード */
+.card {
+  background-color: var(--color-bg-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card--flat {
+  box-shadow: none;
+  border: 1px solid var(--color-border);
+}
+
+.card--elevated {
+  box-shadow: var(--shadow-lg);
+}
+
+.card--outlined {
+  border: 2px solid var(--color-border);
+  box-shadow: none;
+}
+
+/* カードヘッダー */
+.card__header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-light);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.card__subtitle {
+  margin: var(--spacing-xs) 0 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-normal);
+}
+
+/* カード画像 */
+.card__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.card__image--sm {
+  height: 120px;
+}
+
+.card__image--lg {
+  height: 300px;
+}
+
+.card__image--xl {
+  height: 400px;
+}
+
+/* カードボディ */
+.card__body {
+  padding: var(--spacing-lg);
+  flex: 1;
+}
+
+.card__text {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--spacing-md);
+}
+
+.card__text:last-child {
+  margin-bottom: 0;
+}
+
+/* カードフッター */
+.card__footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* カードのサイズ */
+.card--sm {
+  max-width: 280px;
+}
+
+.card--md {
+  max-width: 350px;
+}
+
+.card--lg {
+  max-width: 450px;
+}
+
+.card--xl {
+  max-width: 600px;
+}
+
+/* カードのカラーバリエーション */
+.card--primary {
+  border-color: var(--color-primary);
+}
+
+.card--primary .card__header {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border-color: var(--color-primary);
+}
+
+.card--primary .card__title {
+  color: var(--color-text-white);
+}
+
+.card--success {
+  border-color: var(--color-success);
+}
+
+.card--success .card__header {
+  background-color: var(--color-success);
+  color: var(--color-text-white);
+  border-color: var(--color-success);
+}
+
+.card--success .card__title {
+  color: var(--color-text-white);
+}
+
+.card--danger {
+  border-color: var(--color-danger);
+}
+
+.card--danger .card__header {
+  background-color: var(--color-danger);
+  color: var(--color-text-white);
+  border-color: var(--color-danger);
+}
+
+.card--danger .card__title {
+  color: var(--color-text-white);
+}
+
+.card--warning {
+  border-color: var(--color-warning);
+}
+
+.card--warning .card__header {
+  background-color: var(--color-warning);
+  color: var(--color-text-primary);
+  border-color: var(--color-warning);
+}
+
+/* 水平カード */
+.card--horizontal {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.card--horizontal .card__image {
+  width: 200px;
+  height: auto;
+  min-height: 150px;
+}
+
+.card--horizontal .card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* グリッドシステム */
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.grid--1 { grid-template-columns: 1fr; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--5 { grid-template-columns: repeat(5, 1fr); }
+.grid--6 { grid-template-columns: repeat(6, 1fr); }
+
+/* レスポンシブグリッド */
+.grid--responsive {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid--responsive-sm {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid--responsive-lg {
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* グリッドギャップ */
+.grid--gap-sm { gap: var(--spacing-sm); }
+.grid--gap-md { gap: var(--spacing-md); }
+.grid--gap-lg { gap: var(--spacing-lg); }
+.grid--gap-xl { gap: var(--spacing-xl); }
+
+/* グリッドアイテム */
+.grid__item {
+  min-width: 0; /* Prevent overflow */
+}
+
+.grid__item--span-2 { grid-column: span 2; }
+.grid__item--span-3 { grid-column: span 3; }
+.grid__item--span-4 { grid-column: span 4; }
+.grid__item--span-5 { grid-column: span 5; }
+.grid__item--span-6 { grid-column: span 6; }
+
+/* フレックスグリッド */
+.flex-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+}
+
+.flex-grid__item {
+  flex: 1;
+  min-width: 280px;
+}
+
+.flex-grid__item--1 { flex: 1; }
+.flex-grid__item--2 { flex: 2; }
+.flex-grid__item--3 { flex: 3; }
+.flex-grid__item--auto { flex: 0 0 auto; }
+
+/* テーブル */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-bg-body);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.table__wrapper {
+  overflow-x: auto;
+  border-radius: var(--border-radius-base);
+  border: 1px solid var(--color-border);
+}
+
+.table th,
+.table td {
+  padding: var(--spacing-md);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table th {
+  background-color: var(--color-bg-light);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  position: relative;
+  user-select: none;
+}
+
+.table td {
+  color: var(--color-text-secondary);
+}
+
+.table tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ソート可能テーブル */
+.table th[data-sortable] {
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.table th[data-sortable]:hover {
+  background-color: var(--color-border);
+}
+
+.table th[data-sortable]::after {
+  content: '↕';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.5;
+  font-size: var(--font-size-sm);
+}
+
+.table th[data-sortable].table__sort--asc::after {
+  content: '↑';
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.table th[data-sortable].table__sort--desc::after {
+  content: '↓';
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+/* テーブルのサイズ */
+.table--sm th,
+.table--sm td {
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+}
+
+.table--lg th,
+.table--lg td {
+  padding: var(--spacing-lg);
+}
+
+/* テーブルのスタイル */
+.table--striped tbody tr:nth-child(even) {
+  background-color: var(--color-bg-light);
+}
+
+.table--bordered {
+  border: 1px solid var(--color-border);
+}
+
+.table--bordered th,
+.table--bordered td {
+  border: 1px solid var(--color-border);
+}
+
+.table--borderless th,
+.table--borderless td,
+.table--borderless {
+  border: none;
+}
+
+/* テーブルのカラーバリエーション */
+.table--dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+}
+
+.table--dark th {
+  background-color: #495057;
+  color: var(--color-text-white);
+  border-color: #495057;
+}
+
+.table--dark td {
+  color: var(--color-text-white);
+  border-color: #495057;
+}
+
+.table--dark tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.075);
+}
+
+/* セル内容の配置 */
+.table--center th,
+.table--center td {
+  text-align: center;
+}
+
+.table--right th,
+.table--right td {
+  text-align: right;
+}
+
+/* セルのカラー */
+.table__cell--primary {
+  background-color: rgba(0, 123, 255, 0.1);
+  color: var(--color-primary);
+}
+
+.table__cell--success {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: var(--color-success);
+}
+
+.table__cell--danger {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: var(--color-danger);
+}
+
+.table__cell--warning {
+  background-color: rgba(255, 193, 7, 0.1);
+  color: var(--color-warning);
+}
+
+.table__cell--info {
+  background-color: rgba(23, 162, 184, 0.1);
+  color: var(--color-info);
+}
+
+/* テーブルアクション */
+.table__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.table__action {
+  padding: var(--spacing-xs);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-fast);
+  color: var(--color-text-muted);
+}
+
+.table__action:hover {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-primary);
+}
+
+/* ページネーション付きテーブル */
+.table-container {
+  background-color: var(--color-bg-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+}
+
+.table-container__header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-container__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.table-container__search {
+  max-width: 300px;
+}
+
+.table-container__footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-container__info {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* コンテナ */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.container--sm {
+  max-width: 540px;
+}
+
+.container--md {
+  max-width: 720px;
+}
+
+.container--lg {
+  max-width: 960px;
+}
+
+.container--xl {
+  max-width: 1140px;
+}
+
+.container--2xl {
+  max-width: 1320px;
+}
+
+.container--fluid {
+  max-width: none;
+}
+
+/* セクション */
+.section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section--sm {
+  padding: var(--spacing-lg) 0;
+}
+
+.section--lg {
+  padding: calc(var(--spacing-xl) * 2) 0;
+}
+
+.section--primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.section--light {
+  background-color: var(--color-bg-light);
+}
+
+.section--dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-white);
+}
+
+/* メディアオブジェクト */
+.media {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.media__object {
+  flex-shrink: 0;
+}
+
+.media__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.media__title {
+  margin: 0 0 var(--spacing-xs) 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.media__text {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-base);
+}
+
+/* リスト */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background-color: var(--color-bg-body);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  overflow: hidden;
+}
+
+.list__item {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition-fast);
+}
+
+.list__item:last-child {
+  border-bottom: none;
+}
+
+.list__item:hover {
+  background-color: var(--color-bg-light);
+}
+
+.list__item--active {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+/* リストグループ */
+.list-group {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-body);
+  border-radius: var(--border-radius-base);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.list-group__item {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-bg-body);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  display: block;
+  transition: var(--transition-fast);
+}
+
+.list-group__item:last-child {
+  border-bottom: none;
+}
+
+.list-group__item:hover {
+  background-color: var(--color-bg-light);
+}
+
+.list-group__item--active {
+  background-color: var(--color-primary);
+  color: var(--color-text-white);
+  border-color: var(--color-primary);
+}
+
+.list-group--flush {
+  border-radius: 0;
+  border: none;
+}
+
+.list-group--flush .list-group__item {
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 1200px) {
+  .grid--6 { grid-template-columns: repeat(4, 1fr); }
+  .grid--5 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .grid--6 { grid-template-columns: repeat(3, 1fr); }
+  .grid--5 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  
+  .card--horizontal {
+    flex-direction: column;
+  }
+  
+  .card--horizontal .card__image {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid--6,
+  .grid--5,
+  .grid--4,
+  .grid--3 { 
+    grid-template-columns: repeat(2, 1fr); 
+  }
+  
+  .flex-grid__item {
+    min-width: 100%;
+  }
+  
+  .table-container__header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+  }
+  
+  .table-container__footer {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+  
+  .media {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .table th,
+  .table td {
+    padding: var(--spacing-sm);
+  }
+}
+
+@media (max-width: 576px) {
+  .grid--6,
+  .grid--5,
+  .grid--4,
+  .grid--3,
+  .grid--2 { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .card {
+    margin: 0;
+  }
+  
+  .table__wrapper {
+    border-radius: 0;
+  }
+  
+  .table {
+    font-size: var(--font-size-sm);
+  }
+}

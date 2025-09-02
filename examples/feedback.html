@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フィードバック要素 | 静的サイト用パーツライブラリ</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components/buttons.css">
+  <link rel="stylesheet" href="../styles/components/feedback.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>フィードバック要素</h1>
+      <p class="description">アラート、トーストメッセージ、ローディング、バッジ、スケルトンローディングのサンプルです。</p>
+    </div>
+  </header>
+
+  <nav class="demo-nav">
+    <div class="container">
+      <div class="demo-nav__links">
+        <a href="#alerts" class="demo-nav__link">アラート</a>
+        <a href="#toasts" class="demo-nav__link">トースト</a>
+        <a href="#loading" class="demo-nav__link">ローディング</a>
+        <a href="#badges" class="demo-nav__link">バッジ</a>
+        <a href="#skeletons" class="demo-nav__link">スケルトン</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- アラート -->
+      <section id="alerts" class="demo-section">
+        <h2 class="demo-section__title">アラート</h2>
+        <p class="demo-section__description">重要な情報を表示するアラートボックスです。</p>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">基本のアラート</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="alert alert--success">
+                <div class="alert__icon">✅</div>
+                <div class="alert__content">
+                  <div class="alert__title">成功</div>
+                  <div class="alert__text">データが正常に保存されました。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="alert alert--danger">
+                <div class="alert__icon">❌</div>
+                <div class="alert__content">
+                  <div class="alert__title">エラー</div>
+                  <div class="alert__text">データの保存に失敗しました。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="alert alert--warning">
+                <div class="alert__icon">⚠️</div>
+                <div class="alert__content">
+                  <div class="alert__title">警告</div>
+                  <div class="alert__text">この操作は元に戻せません。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="alert alert--info">
+                <div class="alert__icon">ℹ️</div>
+                <div class="alert__content">
+                  <div class="alert__title">情報</div>
+                  <div class="alert__text">メンテナンス予定をお知らせします。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">ソリッドアラート</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="alert alert--success alert--solid">
+                <div class="alert__icon">✅</div>
+                <div class="alert__content">
+                  <div class="alert__title">成功</div>
+                  <div class="alert__text">タスクが完了しました。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="alert alert--danger alert--solid">
+                <div class="alert__icon">❌</div>
+                <div class="alert__content">
+                  <div class="alert__title">エラー</div>
+                  <div class="alert__text">アクセスが拒否されました。</div>
+                </div>
+                <button class="alert__close">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">アラート管理</h3>
+          <div class="demo-controls">
+            <button class="btn btn--success" onclick="createAlert('success', 'データ保存完了', '正常に保存されました。')">成功アラート作成</button>
+            <button class="btn btn--danger" onclick="createAlert('danger', 'エラー発生', 'データの保存に失敗しました。')">エラーアラート作成</button>
+            <button class="btn btn--warning" onclick="createAlert('warning', '注意', 'この操作は元に戻せません。')">警告アラート作成</button>
+            <button class="btn btn--info" onclick="createAlert('info', 'お知らせ', '新機能が追加されました。')">情報アラート作成</button>
+          </div>
+          <div id="alert-container"></div>
+        </div>
+      </section>
+
+      <!-- トースト -->
+      <section id="toasts" class="demo-section">
+        <h2 class="demo-section__title">トーストメッセージ</h2>
+        <p class="demo-section__description">一時的な通知メッセージを表示するトーストです。</p>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">トーストの表示</h3>
+          <div class="demo-controls">
+            <button class="btn btn--success" onclick="showToast('操作が完了しました', 'success', {title: '成功'})">成功トースト</button>
+            <button class="btn btn--danger" onclick="showToast('エラーが発生しました', 'danger', {title: 'エラー'})">エラートースト</button>
+            <button class="btn btn--warning" onclick="showToast('注意が必要です', 'warning', {title: '警告'})">警告トースト</button>
+            <button class="btn btn--info" onclick="showToast('新着情報があります', 'info', {title: '情報'})">情報トースト</button>
+            <button class="btn btn--primary" onclick="showToast('プライマリメッセージ', 'primary', {title: 'プライマリ'})">プライマリトースト</button>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">カスタム設定</h3>
+          <div class="demo-controls">
+            <button class="btn btn--outline" onclick="showToast('3秒で自動消去', 'info', {duration: 3000})">短時間表示</button>
+            <button class="btn btn--outline" onclick="showToast('10秒で自動消去', 'info', {duration: 10000})">長時間表示</button>
+            <button class="btn btn--outline" onclick="showToast('手動で閉じるまで表示', 'info', {duration: 0})">永続表示</button>
+            <button class="btn btn--outline" onclick="showToast('プログレスバーなし', 'success', {showProgress: false})">プログレスなし</button>
+            <button class="btn btn--outline" onclick="showToast('時刻表示なし', 'info', {showTime: false})">時刻なし</button>
+            <button class="btn btn--outline" onclick="showToast('閉じるボタンなし', 'warning', {closeable: false})">閉じるボタンなし</button>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">複数トーストと管理</h3>
+          <div class="demo-controls">
+            <button class="btn btn--primary" onclick="showMultipleToasts()">複数トースト表示</button>
+            <button class="btn btn--soft" onclick="clearAllToasts()">全トースト削除</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ローディング -->
+      <section id="loading" class="demo-section">
+        <h2 class="demo-section__title">ローディング</h2>
+        <p class="demo-section__description">処理中の状態を表示するローディング要素です。</p>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">ローディングスピナー</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="loading loading--sm">
+                <div class="loading__spinner"></div>
+                <div class="loading__text">読み込み中...</div>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="loading">
+                <div class="loading__spinner"></div>
+                <div class="loading__text">処理中...</div>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="loading loading--lg">
+                <div class="loading__spinner"></div>
+                <div class="loading__text">データロード中...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">ローディングドット</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="loading loading--dots">
+                <div class="loading__dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="loading__text">読み込み中...</div>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="loading loading--pulse">
+                <div class="loading__pulse"></div>
+                <div class="loading__text">処理中...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">オーバーレイローディング</h3>
+          <div class="demo-controls">
+            <button class="btn btn--primary" onclick="showLoading()">基本ローディング</button>
+            <button class="btn btn--outline" onclick="showLoading({message: 'データを保存中...', type: 'dots'})">ドットローディング</button>
+            <button class="btn btn--outline" onclick="showLoading({message: 'ファイルをアップロード中...', type: 'pulse', size: 'lg'})">パルスローディング</button>
+            <button class="btn btn--soft" onclick="showLoading({message: 'ダークモード', dark: true})">ダークローディング</button>
+            <button class="btn btn--soft" onclick="globalFeedback.showLoadingFor(3000, {message: '3秒間表示'})">時間指定</button>
+            <button class="btn btn--danger" onclick="hideLoading()">ローディング終了</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- バッジ -->
+      <section id="badges" class="demo-section">
+        <h2 class="demo-section__title">バッジ</h2>
+        <p class="demo-section__description">ラベルや通知数を表示するバッジです。</p>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">基本のバッジ</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="demo-badges">
+                <span class="badge badge--primary">Primary</span>
+                <span class="badge badge--secondary">Secondary</span>
+                <span class="badge badge--success">Success</span>
+                <span class="badge badge--danger">Danger</span>
+                <span class="badge badge--warning">Warning</span>
+                <span class="badge badge--info">Info</span>
+                <span class="badge badge--light">Light</span>
+                <span class="badge badge--dark">Dark</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">アウトラインバッジ</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="demo-badges">
+                <span class="badge badge--primary badge--outline">Primary</span>
+                <span class="badge badge--secondary badge--outline">Secondary</span>
+                <span class="badge badge--success badge--outline">Success</span>
+                <span class="badge badge--danger badge--outline">Danger</span>
+                <span class="badge badge--warning badge--outline">Warning</span>
+                <span class="badge badge--info badge--outline">Info</span>
+                <span class="badge badge--light badge--outline">Light</span>
+                <span class="badge badge--dark badge--outline">Dark</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">サイズバリエーション</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="demo-badges">
+                <span class="badge badge--primary badge--sm">Small</span>
+                <span class="badge badge--primary">Default</span>
+                <span class="badge badge--primary badge--lg">Large</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">通知バッジ</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="badge-examples">
+                <div class="badge-example">
+                  <button class="btn btn--primary">
+                    メッセージ
+                    <span class="badge badge--danger badge--sm">3</span>
+                  </button>
+                </div>
+                <div class="badge-example">
+                  <button class="btn btn--outline">
+                    通知
+                    <span class="badge badge--warning badge--sm">12</span>
+                  </button>
+                </div>
+                <div class="badge-example">
+                  <button class="btn btn--soft">
+                    新着
+                    <span class="badge badge--success badge--sm">99+</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">動的バッジ作成</h3>
+          <div class="demo-controls">
+            <button class="btn btn--primary" onclick="createBadge('新規', 'primary')">プライマリバッジ作成</button>
+            <button class="btn btn--success" onclick="createBadge('完了', 'success')">成功バッジ作成</button>
+            <button class="btn btn--outline" onclick="createBadge('枠線', 'info', true)">アウトラインバッジ</button>
+            <button class="btn btn--soft" onclick="createBadge('小', 'warning', false, 'sm')">小さいバッジ</button>
+          </div>
+          <div id="badge-container" class="demo-badges" style="margin-top: 1rem;"></div>
+        </div>
+      </section>
+
+      <!-- スケルトン -->
+      <section id="skeletons" class="demo-section">
+        <h2 class="demo-section__title">スケルトンローディング</h2>
+        <p class="demo-section__description">コンテンツ読み込み中のプレースホルダーです。</p>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">基本のスケルトン</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="skeleton skeleton--text" style="width: 100%; height: 16px;"></div>
+              <div class="skeleton skeleton--text" style="width: 80%; height: 16px; margin-top: 8px;"></div>
+              <div class="skeleton skeleton--text" style="width: 60%; height: 16px; margin-top: 8px;"></div>
+            </div>
+            <div class="demo-item">
+              <div class="skeleton skeleton--title" style="width: 200px; height: 24px;"></div>
+              <div class="skeleton skeleton--paragraph" style="width: 100%; height: 80px; margin-top: 16px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">形状バリエーション</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div class="skeleton skeleton--avatar" style="width: 64px; height: 64px; border-radius: 50%;"></div>
+              <div class="demo-skeleton-content">
+                <div class="skeleton skeleton--text" style="width: 120px; height: 16px;"></div>
+                <div class="skeleton skeleton--text" style="width: 100px; height: 14px; margin-top: 8px;"></div>
+              </div>
+            </div>
+            <div class="demo-item">
+              <div class="skeleton skeleton--image" style="width: 200px; height: 120px;"></div>
+              <div class="skeleton skeleton--text" style="width: 180px; height: 16px; margin-top: 12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">スケルトンカード</h3>
+          <div class="demo-grid">
+            <div class="demo-item">
+              <div id="skeleton-card-1"></div>
+            </div>
+            <div class="demo-item">
+              <div id="skeleton-card-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">動的スケルトン</h3>
+          <div class="demo-controls">
+            <button class="btn btn--primary" onclick="showSkeletonDemo()">スケルトン→コンテンツ</button>
+            <button class="btn btn--outline" onclick="createCustomSkeleton()">カスタムスケルトン作成</button>
+            <button class="btn btn--soft" onclick="toggleSkeletonAnimation()">アニメーション切り替え</button>
+          </div>
+          <div id="skeleton-demo-container" style="margin-top: 1rem;"></div>
+        </div>
+      </section>
+
+      <!-- 使用方法 -->
+      <section class="demo-section">
+        <h2 class="demo-section__title">使用方法</h2>
+        
+        <div class="demo-group">
+          <h3 class="demo-group__title">HTML</h3>
+          <pre><code>&lt;!-- アラート --&gt;
+&lt;div class="alert alert--success"&gt;
+  &lt;div class="alert__icon"&gt;✅&lt;/div&gt;
+  &lt;div class="alert__content"&gt;
+    &lt;div class="alert__title"&gt;成功&lt;/div&gt;
+    &lt;div class="alert__text"&gt;操作が完了しました。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button class="alert__close"&gt;×&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- バッジ --&gt;
+&lt;span class="badge badge--primary"&gt;Primary&lt;/span&gt;
+&lt;span class="badge badge--success badge--outline"&gt;Success&lt;/span&gt;
+
+&lt;!-- ローディング --&gt;
+&lt;div class="loading"&gt;
+  &lt;div class="loading__spinner"&gt;&lt;/div&gt;
+  &lt;div class="loading__text"&gt;読み込み中...&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- スケルトン --&gt;
+&lt;div class="skeleton skeleton--text"&gt;&lt;/div&gt;
+&lt;div class="skeleton skeleton--avatar"&gt;&lt;/div&gt;</code></pre>
+        </div>
+
+        <div class="demo-group">
+          <h3 class="demo-group__title">JavaScript API</h3>
+          <pre><code>// トースト表示
+showToast('メッセージ', 'success', {
+  title: 'タイトル',
+  duration: 5000,
+  showProgress: true
+});
+
+// ローディング表示
+showLoading({
+  message: '読み込み中...',
+  type: 'spinner',
+  size: 'lg'
+});
+
+// アラート作成
+const alert = FeedbackUtils.createSuccessAlert('成功メッセージ');
+document.body.appendChild(alert);
+
+// バッジ作成
+const badge = FeedbackUtils.createBadge('新着', {
+  type: 'danger',
+  size: 'sm'
+});
+
+// スケルトンカード作成
+const skeletonCard = FeedbackUtils.createSkeletonCard();
+container.appendChild(skeletonCard);</code></pre>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="../scripts/main.js"></script>
+  <script src="../scripts/components/feedback.js"></script>
+  <script>
+    // アラート作成デモ
+    function createAlert(type, title, message) {
+      const alertContainer = document.getElementById('alert-container');
+      const alert = FeedbackUtils.createAlert({
+        type: type,
+        title: title,
+        message: message,
+        closeable: true
+      });
+      alertContainer.appendChild(alert);
+    }
+
+    // 複数トースト表示デモ
+    function showMultipleToasts() {
+      showToast('1番目のトースト', 'info', {title: 'Toast 1'});
+      setTimeout(() => showToast('2番目のトースト', 'success', {title: 'Toast 2'}), 500);
+      setTimeout(() => showToast('3番目のトースト', 'warning', {title: 'Toast 3'}), 1000);
+    }
+
+    // バッジ作成デモ
+    function createBadge(text, type, outline = false, size = '') {
+      const container = document.getElementById('badge-container');
+      const badge = FeedbackUtils.createBadge(text, {
+        type: type,
+        outline: outline,
+        size: size
+      });
+      container.appendChild(badge);
+      container.appendChild(document.createTextNode(' '));
+    }
+
+    // スケルトンカード表示
+    window.addEventListener('load', () => {
+      const container1 = document.getElementById('skeleton-card-1');
+      const container2 = document.getElementById('skeleton-card-2');
+      
+      container1.appendChild(FeedbackUtils.createSkeletonCard());
+      container2.appendChild(FeedbackUtils.createSkeletonCard());
+    });
+
+    // スケルトンデモ
+    function showSkeletonDemo() {
+      const container = document.getElementById('skeleton-demo-container');
+      container.innerHTML = '';
+      
+      // スケルトンを表示
+      const skeleton = FeedbackUtils.createSkeleton('paragraph', {count: 3});
+      container.appendChild(skeleton);
+      
+      // 3秒後に実際のコンテンツに置き換え
+      setTimeout(() => {
+        container.innerHTML = `
+          <div class="card" style="padding: 1rem;">
+            <h4>実際のコンテンツ</h4>
+            <p>スケルトンローディングが完了し、実際のコンテンツが表示されました。</p>
+            <p>このように、読み込み中の状態から実際のコンテンツへスムーズに切り替わります。</p>
+          </div>
+        `;
+      }, 3000);
+    }
+
+    // カスタムスケルトン作成
+    function createCustomSkeleton() {
+      const container = document.getElementById('skeleton-demo-container');
+      container.innerHTML = '';
+      
+      const customSkeleton = document.createElement('div');
+      customSkeleton.style.display = 'flex';
+      customSkeleton.style.gap = '1rem';
+      customSkeleton.style.alignItems = 'center';
+      
+      const avatar = FeedbackUtils.createSkeleton('avatar', {width: '48px', height: '48px'});
+      avatar.style.borderRadius = '50%';
+      avatar.style.flexShrink = '0';
+      
+      const content = document.createElement('div');
+      content.style.flex = '1';
+      content.appendChild(FeedbackUtils.createSkeleton('title', {width: '150px'}));
+      content.appendChild(FeedbackUtils.createSkeleton('text', {width: '100px'}));
+      
+      customSkeleton.appendChild(avatar);
+      customSkeleton.appendChild(content);
+      container.appendChild(customSkeleton);
+    }
+
+    // アニメーション切り替え
+    let animationEnabled = true;
+    function toggleSkeletonAnimation() {
+      animationEnabled = !animationEnabled;
+      const skeletons = document.querySelectorAll('.skeleton');
+      skeletons.forEach(skeleton => {
+        if (animationEnabled) {
+          skeleton.classList.remove('skeleton--no-animation');
+        } else {
+          skeleton.classList.add('skeleton--no-animation');
+        }
+      });
+    }
+  </script>
+
+  <style>
+    .demo-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .badge-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .badge-example {
+      position: relative;
+    }
+
+    .badge-example .badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      z-index: 1;
+    }
+
+    .demo-skeleton-content {
+      margin-left: 1rem;
+      flex: 1;
+    }
+
+    .demo-item:has(.skeleton--avatar) {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .skeleton--no-animation::before {
+      animation: none !important;
+      background: var(--color-gray-200) !important;
+    }
+  </style>
+</body>
+</html>

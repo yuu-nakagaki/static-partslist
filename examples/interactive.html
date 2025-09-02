@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インタラクティブ要素 - 静的サイト用パーツライブラリ</title>
+    <meta name="description" content="モーダル、アコーディオン、ツールチップなどのインタラクティブ要素 - コピー&ペーストで使える実用的なUIパーツ">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components/buttons.css">
+    <link rel="stylesheet" href="../styles/components/interactive.css">
+    <style>
+        .demo-section {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background-color: var(--color-bg-light);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        
+        .demo-section h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-xl);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .demo-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+        }
+        
+        .code-example {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-base);
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+            margin-top: var(--spacing-md);
+        }
+        
+        .demo-container {
+            background: var(--color-bg-body);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-base);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .demo-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .tooltip-demo {
+            display: inline-block;
+            margin: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background-color: var(--color-primary);
+            color: var(--color-text-white);
+            border-radius: var(--border-radius-base);
+            cursor: pointer;
+        }
+        
+        .progress-demo {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .progress-demo h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .demo-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <style>
+        /* デバッグ用のスタイル */
+        .accordion__content--show {
+            max-height: 1000px !important;
+        }
+        .accordion__header--active {
+            background-color: #007bff !important;
+            color: white !important;
+        }
+        .accordion__header--active .accordion__icon {
+            transform: rotate(180deg) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">インタラクティブ要素</h1>
+            <p class="header__description">
+                モーダル、アコーディオン、ツールチップなどの動的なUIコンポーネント
+            </p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav__container">
+            <button class="nav__toggle" aria-label="メニューを開く" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a href="../index.html" class="nav__link">ホーム</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#modal" class="nav__link">モーダル</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#accordion" class="nav__link">アコーディオン</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#tooltip" class="nav__link">ツールチップ</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#progress" class="nav__link">プログレス</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#collapse" class="nav__link">コラップス</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="main__container">
+            <div class="breadcrumb">
+                <a href="../index.html">ホーム</a> > <a href="../index.html#interactive">インタラクティブ要素</a> > インタラクティブ要素
+            </div>
+
+            <section id="modal" class="demo-section">
+                <h3>モーダルウィンドウ</h3>
+                <p class="demo-description">
+                    オーバーレイ表示されるダイアログボックス
+                </p>
+                
+                <div class="demo-container">
+                    <div class="demo-buttons">
+                        <button class="btn btn--primary" data-modal-target="basic-modal">
+                            基本モーダル
+                        </button>
+                        <button class="btn btn--success" data-modal-target="large-modal">
+                            大きいモーダル
+                        </button>
+                        <button class="btn btn--warning" data-modal-target="form-modal">
+                            フォーム付きモーダル
+                        </button>
+                        <button class="btn btn--danger" data-modal-target="confirm-modal">
+                            確認ダイアログ
+                        </button>
+                        <button class="btn btn--info" id="create-dynamic-modal">
+                            動的生成モーダル
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- モーダル トリガー --&gt;
+&lt;button class="btn btn--primary" data-modal-target="my-modal"&gt;
+  モーダルを開く
+&lt;/button&gt;
+
+&lt;!-- モーダル本体 --&gt;
+&lt;div class="modal" id="my-modal"&gt;
+  &lt;div class="modal__backdrop"&gt;&lt;/div&gt;
+  &lt;div class="modal__content"&gt;
+    &lt;div class="modal__header"&gt;
+      &lt;h2 class="modal__title"&gt;モーダルタイトル&lt;/h2&gt;
+      &lt;button class="modal__close"&gt;×&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="modal__body"&gt;
+      モーダルの内容がここに入ります。
+    &lt;/div&gt;
+    &lt;div class="modal__footer"&gt;
+      &lt;button class="btn btn--secondary" data-modal-close&gt;キャンセル&lt;/button&gt;
+      &lt;button class="btn btn--primary"&gt;実行&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="accordion" class="demo-section">
+                <h3>アコーディオン</h3>
+                <p class="demo-description">
+                    展開・収縮可能なコンテンツパネル
+                </p>
+                
+                <div class="demo-container">
+                    <div class="demo-grid">
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">基本アコーディオン</h4>
+                            <div class="accordion">
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">セクション 1</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>セクション1の内容</h4>
+                                            <p>ここにはセクション1に関する詳細な情報が含まれています。ユーザーがヘッダーをクリックすることで、このコンテンツが表示されます。</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">セクション 2</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>セクション2の内容</h4>
+                                            <p>セクション2では、別の情報やコンテンツが表示されます。アコーディオンは複数の項目を効率的に整理するのに適しています。</p>
+                                            <ul>
+                                                <li>項目1</li>
+                                                <li>項目2</li>
+                                                <li>項目3</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">セクション 3</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>セクション3の内容</h4>
+                                            <p>最後のセクションです。アコーディオンは縦のスペースを節約しながら、多くの情報を整理して表示できます。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">複数展開可能</h4>
+                            <div class="accordion accordion--success" data-allow-multiple="true">
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">FAQ 1</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>よくある質問1</h4>
+                                            <p>こちらは複数のセクションを同時に開くことができるアコーディオンです。</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">FAQ 2</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>よくある質問2</h4>
+                                            <p>複数のセクションを開いて比較することができるため、FAQ形式に適しています。</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="accordion__item">
+                                    <button class="accordion__header" aria-expanded="false">
+                                        <span class="accordion__title">FAQ 3</span>
+                                        <span class="accordion__icon">▼</span>
+                                    </button>
+                                    <div class="accordion__content">
+                                        <div class="accordion__body">
+                                            <h4>よくある質問3</h4>
+                                            <p>data-allow-multiple="true"属性を追加することで、複数展開が可能になります。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="accordion"&gt;
+  &lt;div class="accordion__item"&gt;
+    &lt;button class="accordion__header" aria-expanded="false"&gt;
+      &lt;span class="accordion__title"&gt;セクション 1&lt;/span&gt;
+      &lt;span class="accordion__icon"&gt;▼&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="accordion__content"&gt;
+      &lt;div class="accordion__body"&gt;
+        コンテンツがここに入ります
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="tooltip" class="demo-section">
+                <h3>ツールチップ</h3>
+                <p class="demo-description">
+                    ホバーまたはクリックで表示される補足情報
+                </p>
+                
+                <div class="demo-container">
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-md);">基本ツールチップ</h4>
+                        <div style="text-align: center; padding: var(--spacing-xl);">
+                            <div class="tooltip-demo" data-tooltip="上に表示されるツールチップ" data-tooltip-position="top">
+                                上
+                            </div>
+                            <br><br>
+                            <div class="tooltip-demo" data-tooltip="左に表示されるツールチップ" data-tooltip-position="left">
+                                左
+                            </div>
+                            <div class="tooltip-demo" data-tooltip="右に表示されるツールチップ" data-tooltip-position="right" style="margin-left: var(--spacing-xl);">
+                                右
+                            </div>
+                            <br><br>
+                            <div class="tooltip-demo" data-tooltip="下に表示されるツールチップ" data-tooltip-position="bottom">
+                                下
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-md);">カラーバリエーション</h4>
+                        <div style="text-align: center; padding: var(--spacing-lg);">
+                            <div class="tooltip-demo" data-tooltip="ダークテーマ（デフォルト）" data-tooltip-color="dark">
+                                Dark
+                            </div>
+                            <div class="tooltip-demo" data-tooltip="プライマリカラー" data-tooltip-color="primary">
+                                Primary
+                            </div>
+                            <div class="tooltip-demo" data-tooltip="成功カラー" data-tooltip-color="success">
+                                Success
+                            </div>
+                            <div class="tooltip-demo" data-tooltip="危険カラー" data-tooltip-color="danger">
+                                Danger
+                            </div>
+                            <div class="tooltip-demo" data-tooltip="ライトテーマ" data-tooltip-color="light">
+                                Light
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">ポップオーバー</h4>
+                        <div style="text-align: center; padding: var(--spacing-lg);">
+                            <button class="btn btn--primary" data-popover-target="popover1">
+                                ポップオーバー1
+                            </button>
+                            <button class="btn btn--success" data-popover-target="popover2" style="margin-left: var(--spacing-md);">
+                                ポップオーバー2
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本ツールチップ --&gt;
+&lt;div data-tooltip="ツールチップメッセージ" data-tooltip-position="top"&gt;
+  ホバーしてください
+&lt;/div&gt;
+
+&lt;!-- ポップオーバー --&gt;
+&lt;button data-popover-target="my-popover"&gt;ポップオーバー&lt;/button&gt;
+
+&lt;div class="popover popover--top" id="my-popover"&gt;
+  &lt;div class="popover__content"&gt;
+    &lt;div class="popover__header"&gt;タイトル&lt;/div&gt;
+    &lt;div class="popover__body"&gt;詳細な説明文&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="progress" class="demo-section">
+                <h3>プログレスバー</h3>
+                <p class="demo-description">
+                    進捗状況を視覚的に表示するバー
+                </p>
+                
+                <div class="demo-container">
+                    <div class="progress-demo">
+                        <h4>基本プログレスバー</h4>
+                        <div class="progress">
+                            <div class="progress__bar" style="width: 60%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-demo">
+                        <h4>カラーバリエーション</h4>
+                        <div class="progress progress--success" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 80%;"></div>
+                        </div>
+                        <div class="progress progress--warning" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 45%;"></div>
+                        </div>
+                        <div class="progress progress--danger" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 25%;"></div>
+                        </div>
+                        <div class="progress progress--info">
+                            <div class="progress__bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-demo">
+                        <h4>サイズバリエーション</h4>
+                        <div class="progress progress--sm" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 30%;"></div>
+                        </div>
+                        <div class="progress" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 50%;"></div>
+                        </div>
+                        <div class="progress progress--lg" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar" style="width: 70%;"></div>
+                        </div>
+                        <div class="progress progress--xl">
+                            <div class="progress__bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-demo">
+                        <h4>パーセンテージ表示付き</h4>
+                        <div class="progress--with-text" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress">
+                                <div class="progress__bar" style="width: 65%;"></div>
+                            </div>
+                            <div class="progress__text">65%</div>
+                        </div>
+                    </div>
+
+                    <div class="progress-demo">
+                        <h4>アニメーション付き</h4>
+                        <div class="progress" style="margin-bottom: var(--spacing-sm);">
+                            <div class="progress__bar progress__bar--animated" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-demo">
+                        <h4>動的制御</h4>
+                        <div class="progress" id="dynamic-progress" style="margin-bottom: var(--spacing-md);">
+                            <div class="progress__bar" style="width: 0%;"></div>
+                        </div>
+                        <div class="demo-buttons">
+                            <button class="btn btn--sm btn--success" id="increase-progress">増加</button>
+                            <button class="btn btn--sm btn--danger" id="decrease-progress">減少</button>
+                            <button class="btn btn--sm btn--secondary" id="reset-progress">リセット</button>
+                            <button class="btn btn--sm btn--primary" id="animate-progress">アニメーション</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本プログレスバー --&gt;
+&lt;div class="progress"&gt;
+  &lt;div class="progress__bar" style="width: 60%;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- カラー付きプログレスバー --&gt;
+&lt;div class="progress progress--success"&gt;
+  &lt;div class="progress__bar" style="width: 80%;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- アニメーション付きプログレスバー --&gt;
+&lt;div class="progress"&gt;
+  &lt;div class="progress__bar progress__bar--animated" style="width: 75%;"&gt;&lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="collapse" class="demo-section">
+                <h3>コラップス（折りたたみ）</h3>
+                <p class="demo-description">
+                    クリックでコンテンツの表示/非表示を切り替え
+                </p>
+                
+                <div class="demo-container">
+                    <button class="btn btn--primary" data-collapse-target="collapse1" aria-expanded="false">
+                        コラップス1を切り替え
+                    </button>
+                    <div class="collapse__content" id="collapse1" style="margin-top: var(--spacing-md);">
+                        <div style="padding: var(--spacing-md); background-color: var(--color-bg-light); border-radius: var(--border-radius-base);">
+                            <h4>コラップス1の内容</h4>
+                            <p>このコンテンツは折りたたみ可能です。ボタンをクリックすることで表示/非表示が切り替わります。</p>
+                            <p>長いコンテンツでも滑らかなアニメーションで展開・収縮します。</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn--success" data-collapse-target="collapse2" aria-expanded="false" style="margin-top: var(--spacing-md);">
+                        コラップス2を切り替え
+                    </button>
+                    <div class="collapse__content" id="collapse2" style="margin-top: var(--spacing-md);">
+                        <div style="padding: var(--spacing-md); background-color: var(--color-bg-light); border-radius: var(--border-radius-base);">
+                            <h4>コラップス2の内容</h4>
+                            <p>複数のコラップスを独立して制御できます。</p>
+                            <ul>
+                                <li>項目1</li>
+                                <li>項目2</li>
+                                <li>項目3</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- コラップストリガー --&gt;
+&lt;button class="btn btn--primary" data-collapse-target="my-collapse" aria-expanded="false"&gt;
+  コンテンツを切り替え
+&lt;/button&gt;
+
+&lt;!-- コラップス対象 --&gt;
+&lt;div class="collapse__content" id="my-collapse"&gt;
+  &lt;div&gt;
+    折りたたみ可能なコンテンツがここに入ります。
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>サイドパネル</h3>
+                <p class="demo-description">
+                    画面端から sliding-in するパネル
+                </p>
+                
+                <div class="demo-container">
+                    <div class="demo-buttons">
+                        <button class="btn btn--primary" data-sidepanel-target="right-panel">
+                            右サイドパネル
+                        </button>
+                        <button class="btn btn--success" data-sidepanel-target="left-panel">
+                            左サイドパネル
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- サイドパネルトリガー --&gt;
+&lt;button class="btn btn--primary" data-sidepanel-target="my-panel"&gt;
+  パネルを開く
+&lt;/button&gt;
+
+&lt;!-- サイドパネル本体 --&gt;
+&lt;div class="sidepanel" id="my-panel"&gt;
+  &lt;div class="sidepanel__header"&gt;
+    &lt;h2 class="sidepanel__title"&gt;パネルタイトル&lt;/h2&gt;
+    &lt;button class="sidepanel__close"&gt;×&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="sidepanel__body"&gt;
+    パネルの内容がここに入ります。
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                &copy; 2024 静的サイト用パーツライブラリ - コピー&ペーストで使える実用的なUIコンポーネント
+            </p>
+        </div>
+    </footer>
+
+    <!-- モーダル定義 -->
+    <div class="modal" id="basic-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">基本モーダル</h2>
+                <button class="modal__close" aria-label="閉じる">×</button>
+            </div>
+            <div class="modal__body">
+                <p>これは基本的なモーダルウィンドウです。</p>
+                <p>背景をクリックするかESCキーで閉じることができます。</p>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" data-modal-close>キャンセル</button>
+                <button class="btn btn--primary">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal modal--lg" id="large-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">大きいモーダル</h2>
+                <button class="modal__close" aria-label="閉じる">×</button>
+            </div>
+            <div class="modal__body">
+                <p>このモーダルは通常よりも大きなサイズで表示されます。</p>
+                <p>長いコンテンツや詳細な情報を表示する際に適しています。</p>
+                <div style="height: 400px; background-color: var(--color-bg-light); border-radius: var(--border-radius-base); padding: var(--spacing-md); overflow-y: auto;">
+                    <h4>スクロール可能なコンテンツ</h4>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                    <p>Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+                </div>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" data-modal-close>閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="form-modal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">フォーム付きモーダル</h2>
+                <button class="modal__close" aria-label="閉じる">×</button>
+            </div>
+            <div class="modal__body">
+                <form>
+                    <div class="form__group">
+                        <label class="form__label" for="modal-name">お名前</label>
+                        <input type="text" id="modal-name" class="form__input" placeholder="お名前を入力">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="modal-email">メールアドレス</label>
+                        <input type="email" id="modal-email" class="form__input" placeholder="example@email.com">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="modal-message">メッセージ</label>
+                        <textarea id="modal-message" class="form__textarea" placeholder="メッセージを入力してください" rows="4"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" data-modal-close>キャンセル</button>
+                <button class="btn btn--primary">送信</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="confirm-modal" data-backdrop-close="false">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">確認</h2>
+                <button class="modal__close" aria-label="閉じる">×</button>
+            </div>
+            <div class="modal__body">
+                <p>本当に削除してもよろしいですか？</p>
+                <p style="color: var(--color-danger); font-size: var(--font-size-sm);">この操作は取り消すことができません。</p>
+            </div>
+            <div class="modal__footer">
+                <button class="btn btn--secondary" data-modal-close>キャンセル</button>
+                <button class="btn btn--danger">削除</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ポップオーバー定義 -->
+    <div class="popover popover--top" id="popover1">
+        <div class="popover__content">
+            <div class="popover__header">ポップオーバー1</div>
+            <div class="popover__body">
+                これは詳細な情報を表示するポップオーバーです。ツールチップよりもリッチなコンテンツを表示できます。
+            </div>
+        </div>
+    </div>
+
+    <div class="popover popover--top" id="popover2">
+        <div class="popover__content">
+            <div class="popover__header">ポップオーバー2</div>
+            <div class="popover__body">
+                複数のポップオーバーを使用することも可能です。クリック以外の場所をクリックすると閉じます。
+            </div>
+        </div>
+    </div>
+
+    <!-- サイドパネル定義 -->
+    <div class="sidepanel" id="right-panel">
+        <div class="sidepanel__header">
+            <h2 class="sidepanel__title">右サイドパネル</h2>
+            <button class="sidepanel__close" aria-label="閉じる">×</button>
+        </div>
+        <div class="sidepanel__body">
+            <p>これは右から出現するサイドパネルです。</p>
+            <p>設定画面やメニューなどに適しています。</p>
+            <hr style="margin: var(--spacing-lg) 0;">
+            <h4>メニュー</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">設定</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">プロフィール</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">ヘルプ</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">ログアウト</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="sidepanel sidepanel--left" id="left-panel">
+        <div class="sidepanel__header">
+            <h2 class="sidepanel__title">左サイドパネル</h2>
+            <button class="sidepanel__close" aria-label="閉じる">×</button>
+        </div>
+        <div class="sidepanel__body">
+            <p>これは左から出現するサイドパネルです。</p>
+            <p>ナビゲーションメニューなどに適しています。</p>
+            <hr style="margin: var(--spacing-lg) 0;">
+            <h4>ナビゲーション</h4>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">ダッシュボード</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">プロジェクト</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">チーム</a></li>
+                <li style="margin: var(--spacing-sm) 0;"><a href="#" style="color: var(--color-primary);">レポート</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/components/buttons.js"></script>
+    <script src="../scripts/components/forms.js"></script>
+    <script src="../scripts/components/interactive.js"></script>
+    <script>
+        // ページ固有のJavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const interactiveComponent = new InteractiveComponent();
+            } catch (error) {
+                console.error('InteractiveComponent initialization error:', error);
+            }
+            
+            // 動的モーダル生成のデモ
+            const createDynamicModalBtn = document.getElementById('create-dynamic-modal');
+            createDynamicModalBtn?.addEventListener('click', function() {
+                const modal = InteractiveUtils.createModal({
+                    id: 'dynamic-modal-demo',
+                    title: '動的生成モーダル',
+                    content: '<p>このモーダルはJavaScriptで動的に生成されました。</p><p>プログラムからモーダルを作成することができます。</p>',
+                    size: 'sm',
+                    buttons: [
+                        {
+                            text: 'キャンセル',
+                            class: 'btn btn--secondary',
+                            onClick: function() {
+                                interactiveComponent.closeModal(modal);
+                                setTimeout(() => {
+                                    document.body.removeChild(modal);
+                                }, 300);
+                            }
+                        },
+                        {
+                            text: '削除',
+                            class: 'btn btn--primary',
+                            onClick: function() {
+                                alert('動的モーダルから実行されました！');
+                                interactiveComponent.closeModal(modal);
+                                setTimeout(() => {
+                                    document.body.removeChild(modal);
+                                }, 300);
+                            }
+                        }
+                    ]
+                });
+                
+                // モーダルを開く
+                interactiveComponent.openModal(modal);
+            });
+            
+            // プログレスバーの動的制御
+            let currentProgress = 0;
+            const dynamicProgress = document.getElementById('dynamic-progress');
+            
+            document.getElementById('increase-progress')?.addEventListener('click', function() {
+                currentProgress = Math.min(100, currentProgress + 10);
+                InteractiveUtils.updateProgress(dynamicProgress, currentProgress);
+            });
+            
+            document.getElementById('decrease-progress')?.addEventListener('click', function() {
+                currentProgress = Math.max(0, currentProgress - 10);
+                InteractiveUtils.updateProgress(dynamicProgress, currentProgress);
+            });
+            
+            document.getElementById('reset-progress')?.addEventListener('click', function() {
+                currentProgress = 0;
+                InteractiveUtils.updateProgress(dynamicProgress, currentProgress, false);
+            });
+            
+            document.getElementById('animate-progress')?.addEventListener('click', function() {
+                const targetValue = Math.floor(Math.random() * 100);
+                currentProgress = targetValue;
+                InteractiveUtils.updateProgress(dynamicProgress, targetValue);
+            });
+            
+            // イベントリスナーの例
+            document.addEventListener('modalOpen', function(e) {
+                console.log('モーダルが開かれました:', e.detail.modal.id);
+            });
+            
+            document.addEventListener('accordionOpen', function(e) {
+                console.log('アコーディオンが開かれました:', e.detail.item);
+            });
+            
+            document.addEventListener('sidepanelOpen', function(e) {
+                console.log('サイドパネルが開かれました:', e.detail.sidepanel.id);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レイアウトコンポーネント - 静的サイト用パーツライブラリ</title>
+    <meta name="description" content="カード、グリッド、テーブルなどのレイアウト要素 - コピー&ペーストで使える実用的なUIパーツ">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components/buttons.css">
+    <link rel="stylesheet" href="../styles/components/forms.css">
+    <link rel="stylesheet" href="../styles/components/layout.css">
+    <style>
+        .demo-section {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background-color: var(--color-bg-light);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        
+        .demo-section h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-xl);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .demo-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+        }
+        
+        .code-example {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-base);
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+            margin-top: var(--spacing-md);
+        }
+        
+        .demo-container {
+            background: var(--color-bg-body);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-base);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .demo-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* カードサンプル用の画像プレースホルダー */
+        .demo-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%), 
+                        linear-gradient(45deg, #f0f0f0 25%, transparent 25%, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+        
+        .demo-image--sm {
+            height: 120px;
+        }
+        
+        .demo-image--lg {
+            height: 300px;
+        }
+        
+        /* アバター画像 */
+        .demo-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--color-primary), var(--color-success));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">レイアウトコンポーネント</h1>
+            <p class="header__description">
+                カード、グリッド、テーブルなどのコンテンツを整理するレイアウト要素
+            </p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav__container">
+            <button class="nav__toggle" aria-label="メニューを開く" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a href="../index.html" class="nav__link">ホーム</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#cards" class="nav__link">カード</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#grid" class="nav__link">グリッド</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#tables" class="nav__link">テーブル</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#lists" class="nav__link">リスト</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#media" class="nav__link">メディア</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="main__container">
+            <div class="breadcrumb">
+                <a href="../index.html">ホーム</a> > <a href="../index.html#layout">レイアウト</a> > レイアウトコンポーネント
+            </div>
+
+            <section id="cards" class="demo-section">
+                <h3>カード</h3>
+                <p class="demo-description">
+                    コンテンツをカード形式で整理して表示
+                </p>
+                
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">基本カード</h4>
+                    <div class="grid grid--3 grid--gap-lg" style="margin-bottom: var(--spacing-xl);">
+                        <div class="card">
+                            <div class="demo-image">画像プレースホルダー</div>
+                            <div class="card__header">
+                                <h3 class="card__title">基本カード</h3>
+                                <p class="card__subtitle">サブタイトルテキスト</p>
+                            </div>
+                            <div class="card__body">
+                                <p class="card__text">
+                                    これは基本的なカードです。画像、ヘッダー、本文、フッターを含むことができます。
+                                </p>
+                            </div>
+                            <div class="card__footer">
+                                <div class="card__actions">
+                                    <button class="btn btn--sm btn--primary">詳細</button>
+                                    <button class="btn btn--sm btn--secondary">共有</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card--primary">
+                            <div class="card__header">
+                                <h3 class="card__title">プライマリカード</h3>
+                                <p class="card__subtitle">カラーテーマ付き</p>
+                            </div>
+                            <div class="card__body">
+                                <p class="card__text">
+                                    カラーテーマを適用したカードです。ヘッダーの背景色が変わります。
+                                </p>
+                            </div>
+                            <div class="card__footer">
+                                <div class="card__actions">
+                                    <button class="btn btn--sm btn--primary">アクション</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card--success">
+                            <div class="card__header">
+                                <h3 class="card__title">成功カード</h3>
+                            </div>
+                            <div class="card__body">
+                                <p class="card__text">
+                                    成功を表すグリーンテーマのカードです。
+                                </p>
+                            </div>
+                            <div class="card__footer">
+                                <div class="card__actions">
+                                    <button class="btn btn--sm btn--success">完了</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: var(--spacing-md);">水平カード</h4>
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <div class="card card--horizontal" style="max-width: 600px;">
+                            <div class="demo-image demo-image--lg">水平レイアウト画像</div>
+                            <div class="card__content">
+                                <div class="card__header">
+                                    <h3 class="card__title">水平カード</h3>
+                                    <p class="card__subtitle">横並びレイアウト</p>
+                                </div>
+                                <div class="card__body">
+                                    <p class="card__text">
+                                        画像とコンテンツを横並びに配置したカードです。ニュース記事やブログ投稿に適しています。
+                                    </p>
+                                </div>
+                                <div class="card__footer">
+                                    <div class="card__actions">
+                                        <button class="btn btn--sm btn--primary">続きを読む</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-bottom: var(--spacing-md);">カードのスタイルバリエーション</h4>
+                    <div class="grid grid--4 grid--gap-md">
+                        <div class="card card--flat">
+                            <div class="card__body">
+                                <h4 class="card__title">フラット</h4>
+                                <p class="card__text">影なしのフラットデザイン</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card--elevated">
+                            <div class="card__body">
+                                <h4 class="card__title">エレベート</h4>
+                                <p class="card__text">強い影付きデザイン</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card--outlined">
+                            <div class="card__body">
+                                <h4 class="card__title">アウトライン</h4>
+                                <p class="card__text">境界線強調デザイン</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card card--danger">
+                            <div class="card__header">
+                                <h4 class="card__title">危険</h4>
+                            </div>
+                            <div class="card__body">
+                                <p class="card__text">警告用赤テーマ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">動的カード生成</h4>
+                    <div class="demo-buttons">
+                        <button class="btn btn--primary" id="add-simple-card">シンプルカード追加</button>
+                        <button class="btn btn--success" id="add-complex-card">詳細カード追加</button>
+                        <button class="btn btn--danger" id="clear-cards">カードをクリア</button>
+                    </div>
+                    <div id="dynamic-cards-container" class="grid grid--responsive grid--gap-lg"></div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本カード --&gt;
+&lt;div class="card"&gt;
+  &lt;img src="image.jpg" class="card__image" alt="カード画像"&gt;
+  &lt;div class="card__header"&gt;
+    &lt;h3 class="card__title"&gt;カードタイトル&lt;/h3&gt;
+    &lt;p class="card__subtitle"&gt;サブタイトル&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card__body"&gt;
+    &lt;p class="card__text"&gt;カードの内容がここに入ります。&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card__footer"&gt;
+    &lt;div class="card__actions"&gt;
+      &lt;button class="btn btn--primary"&gt;アクション&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- プライマリテーマカード --&gt;
+&lt;div class="card card--primary"&gt;...&lt;/div&gt;
+
+&lt;!-- 水平カード --&gt;
+&lt;div class="card card--horizontal"&gt;...&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="grid" class="demo-section">
+                <h3>グリッドシステム</h3>
+                <p class="demo-description">
+                    柔軟なグリッドレイアウトシステム
+                </p>
+                
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">固定グリッド</h4>
+                    
+                    <p style="margin-bottom: var(--spacing-sm);">2列グリッド</p>
+                    <div class="grid grid--2 grid--gap-md" style="margin-bottom: var(--spacing-lg);">
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">アイテム 1</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">アイテム 2</div>
+                    </div>
+
+                    <p style="margin-bottom: var(--spacing-sm);">3列グリッド</p>
+                    <div class="grid grid--3 grid--gap-md" style="margin-bottom: var(--spacing-lg);">
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">アイテム 1</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">アイテム 2</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">アイテム 3</div>
+                    </div>
+
+                    <p style="margin-bottom: var(--spacing-sm);">4列グリッド</p>
+                    <div class="grid grid--4 grid--gap-md" style="margin-bottom: var(--spacing-lg);">
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">1</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">2</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">3</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">4</div>
+                    </div>
+
+                    <h4 style="margin-bottom: var(--spacing-md);">レスポンシブグリッド</h4>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">画面サイズに応じて自動的に列数が調整されます</p>
+                    <div class="grid grid--responsive grid--gap-lg">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 class="card__title">レスポンシブ 1</h4>
+                                <p class="card__text">画面サイズに応じて自動調整</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 class="card__title">レスポンシブ 2</h4>
+                                <p class="card__text">最小幅280pxを保持</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 class="card__title">レスポンシブ 3</h4>
+                                <p class="card__text">利用可能なスペースを効率活用</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4 class="card__title">レスポンシブ 4</h4>
+                                <p class="card__text">モバイル端末で1列に</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md);">グリッドスパン</h4>
+                    <div class="grid grid--4 grid--gap-md">
+                        <div class="grid__item--span-2" style="background-color: var(--color-primary); color: white; padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">2列分のスパン</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">通常</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">通常</div>
+                        <div class="grid__item--span-3" style="background-color: var(--color-success); color: white; padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">3列分のスパン</div>
+                        <div style="background-color: var(--color-bg-light); padding: var(--spacing-md); text-align: center; border-radius: var(--border-radius-base);">通常</div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本グリッド --&gt;
+&lt;div class="grid grid--3 grid--gap-lg"&gt;
+  &lt;div class="grid__item"&gt;アイテム 1&lt;/div&gt;
+  &lt;div class="grid__item"&gt;アイテム 2&lt;/div&gt;
+  &lt;div class="grid__item"&gt;アイテム 3&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- レスポンシブグリッド --&gt;
+&lt;div class="grid grid--responsive grid--gap-lg"&gt;
+  &lt;div class="grid__item"&gt;レスポンシブアイテム&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- グリッドスパン --&gt;
+&lt;div class="grid grid--4"&gt;
+  &lt;div class="grid__item--span-2"&gt;2列分&lt;/div&gt;
+  &lt;div&gt;通常&lt;/div&gt;
+  &lt;div&gt;通常&lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="tables" class="demo-section">
+                <h3>テーブル</h3>
+                <p class="demo-description">
+                    データを表形式で表示する高機能テーブル
+                </p>
+                
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">基本テーブル</h4>
+                    <div class="table__wrapper" style="margin-bottom: var(--spacing-xl);">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>名前</th>
+                                    <th>年齢</th>
+                                    <th>職業</th>
+                                    <th>所在地</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>山田 太郎</td>
+                                    <td>28</td>
+                                    <td>エンジニア</td>
+                                    <td>東京</td>
+                                </tr>
+                                <tr>
+                                    <td>佐藤 花子</td>
+                                    <td>32</td>
+                                    <td>デザイナー</td>
+                                    <td>大阪</td>
+                                </tr>
+                                <tr>
+                                    <td>田中 次郎</td>
+                                    <td>25</td>
+                                    <td>マーケター</td>
+                                    <td>福岡</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="margin-bottom: var(--spacing-md);">ソート可能テーブル</h4>
+                    <div class="table__wrapper" style="margin-bottom: var(--spacing-xl);">
+                        <table class="table table--striped">
+                            <thead>
+                                <tr>
+                                    <th data-sortable data-sort-type="string">製品名</th>
+                                    <th data-sortable data-sort-type="number">価格</th>
+                                    <th data-sortable data-sort-type="number">在庫</th>
+                                    <th data-sortable data-sort-type="string">カテゴリ</th>
+                                    <th>アクション</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>スマートフォン</td>
+                                    <td data-sort-value="89800">¥89,800</td>
+                                    <td>15</td>
+                                    <td>電子機器</td>
+                                    <td>
+                                        <div class="table__actions">
+                                            <button class="table__action" title="編集">✏️</button>
+                                            <button class="table__action" title="削除">🗑️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ノートパソコン</td>
+                                    <td data-sort-value="129800">¥129,800</td>
+                                    <td>8</td>
+                                    <td>電子機器</td>
+                                    <td>
+                                        <div class="table__actions">
+                                            <button class="table__action" title="編集">✏️</button>
+                                            <button class="table__action" title="削除">🗑️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>タブレット</td>
+                                    <td data-sort-value="45800">¥45,800</td>
+                                    <td>23</td>
+                                    <td>電子機器</td>
+                                    <td>
+                                        <div class="table__actions">
+                                            <button class="table__action" title="編集">✏️</button>
+                                            <button class="table__action" title="削除">🗑️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>ワイヤレスイヤホン</td>
+                                    <td data-sort-value="12800">¥12,800</td>
+                                    <td>45</td>
+                                    <td>アクセサリ</td>
+                                    <td>
+                                        <div class="table__actions">
+                                            <button class="table__action" title="編集">✏️</button>
+                                            <button class="table__action" title="削除">🗑️</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="margin-bottom: var(--spacing-md);">検索機能付きテーブル</h4>
+                    <div class="table-container">
+                        <div class="table-container__header">
+                            <h3 class="table-container__title">ユーザー一覧</h3>
+                            <input type="search" class="form__input table-container__search" 
+                                   placeholder="検索..." data-table-search="#user-table">
+                        </div>
+                        <div class="table__wrapper">
+                            <table class="table table--striped" id="user-table">
+                                <thead>
+                                    <tr>
+                                        <th data-sortable>ID</th>
+                                        <th data-sortable>ユーザー名</th>
+                                        <th data-sortable>メール</th>
+                                        <th data-sortable>登録日</th>
+                                        <th>ステータス</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>001</td>
+                                        <td>山田太郎</td>
+                                        <td>yamada@example.com</td>
+                                        <td>2024-01-15</td>
+                                        <td><span class="table__cell--success">アクティブ</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>002</td>
+                                        <td>佐藤花子</td>
+                                        <td>sato@example.com</td>
+                                        <td>2024-02-20</td>
+                                        <td><span class="table__cell--success">アクティブ</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>003</td>
+                                        <td>田中次郎</td>
+                                        <td>tanaka@example.com</td>
+                                        <td>2024-03-10</td>
+                                        <td><span class="table__cell--warning">保留中</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>004</td>
+                                        <td>鈴木三郎</td>
+                                        <td>suzuki@example.com</td>
+                                        <td>2024-03-25</td>
+                                        <td><span class="table__cell--danger">無効</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-container__footer">
+                            <div class="table-container__info">全 4 件</div>
+                            <div class="demo-buttons">
+                                <button class="btn btn--sm btn--success" id="add-table-row">行を追加</button>
+                                <button class="btn btn--sm btn--info" id="export-csv">CSV エクスポート</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本テーブル --&gt;
+&lt;div class="table__wrapper"&gt;
+  &lt;table class="table table--striped"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th data-sortable&gt;ソート可能列&lt;/th&gt;
+        &lt;th&gt;通常列&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;データ1&lt;/td&gt;
+        &lt;td&gt;データ2&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- 検索機能付き --&gt;
+&lt;input type="search" data-table-search="#my-table" placeholder="検索..."&gt;
+&lt;table class="table" id="my-table"&gt;...&lt;/table&gt;
+                </div>
+            </section>
+
+            <section id="lists" class="demo-section">
+                <h3>リスト</h3>
+                <p class="demo-description">
+                    項目を整理して表示するリストコンポーネント
+                </p>
+                
+                <div class="demo-container">
+                    <div class="grid grid--2 grid--gap-xl">
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">基本リスト</h4>
+                            <ul class="list">
+                                <li class="list__item">リスト項目 1</li>
+                                <li class="list__item list__item--active">アクティブ項目</li>
+                                <li class="list__item">リスト項目 3</li>
+                                <li class="list__item">リスト項目 4</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">リストグループ</h4>
+                            <div class="list-group">
+                                <a href="#" class="list-group__item list-group__item--active">
+                                    アクティブリンク
+                                </a>
+                                <a href="#" class="list-group__item">
+                                    通常リンク項目
+                                </a>
+                                <a href="#" class="list-group__item">
+                                    別のリンク項目
+                                </a>
+                                <button class="list-group__item">
+                                    ボタン項目
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- 基本リスト --&gt;
+&lt;ul class="list"&gt;
+  &lt;li class="list__item"&gt;項目1&lt;/li&gt;
+  &lt;li class="list__item list__item--active"&gt;アクティブ項目&lt;/li&gt;
+  &lt;li class="list__item"&gt;項目3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- リストグループ --&gt;
+&lt;div class="list-group"&gt;
+  &lt;a href="#" class="list-group__item"&gt;リンク項目&lt;/a&gt;
+  &lt;button class="list-group__item"&gt;ボタン項目&lt;/button&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="media" class="demo-section">
+                <h3>メディアオブジェクト</h3>
+                <p class="demo-description">
+                    画像とテキストを組み合わせたメディアオブジェクト
+                </p>
+                
+                <div class="demo-container">
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">基本メディアオブジェクト</h4>
+                        <div class="media">
+                            <div class="media__object">
+                                <div class="demo-avatar">MT</div>
+                            </div>
+                            <div class="media__body">
+                                <h4 class="media__title">山田太郎</h4>
+                                <p class="media__text">
+                                    これはメディアオブジェクトの例です。画像（またはアバター）とテキストコンテンツを組み合わせて表示できます。
+                                    ユーザープロフィール、コメント、通知などに適しています。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">ネストしたメディアオブジェクト</h4>
+                        <div class="media">
+                            <div class="media__object">
+                                <div class="demo-avatar">ST</div>
+                            </div>
+                            <div class="media__body">
+                                <h4 class="media__title">佐藤花子</h4>
+                                <p class="media__text">
+                                    親コメントです。メディアオブジェクトは入れ子にすることができます。
+                                </p>
+                                
+                                <div class="media" style="margin-top: var(--spacing-md);">
+                                    <div class="media__object">
+                                        <div class="demo-avatar" style="width: 36px; height: 36px; font-size: 12px;">TJ</div>
+                                    </div>
+                                    <div class="media__body">
+                                        <h4 class="media__title" style="font-size: var(--font-size-sm);">田中次郎</h4>
+                                        <p class="media__text" style="font-size: var(--font-size-sm);">
+                                            返信コメントです。このように入れ子構造でコメントスレッドを表現できます。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">動的メディアオブジェクト生成</h4>
+                        <div class="demo-buttons">
+                            <button class="btn btn--primary" id="add-media-object">メディアオブジェクト追加</button>
+                            <button class="btn btn--secondary" id="clear-media-objects">クリア</button>
+                        </div>
+                        <div id="dynamic-media-container" style="margin-top: var(--spacing-lg);"></div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;!-- メディアオブジェクト --&gt;
+&lt;div class="media"&gt;
+  &lt;div class="media__object"&gt;
+    &lt;img src="avatar.jpg" alt="ユーザー" width="48" height="48"&gt;
+  &lt;/div&gt;
+  &lt;div class="media__body"&gt;
+    &lt;h4 class="media__title"&gt;ユーザー名&lt;/h4&gt;
+    &lt;p class="media__text"&gt;メディアオブジェクトの内容です。&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                &copy; 2024 静的サイト用パーツライブラリ - コピー&ペーストで使える実用的なUIコンポーネント
+            </p>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/components/buttons.js"></script>
+    <script src="../scripts/components/forms.js"></script>
+    <script src="../scripts/components/layout.js"></script>
+    <script>
+        // ページ固有のJavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const layoutComponent = new LayoutComponent();
+            
+            // 動的カード生成
+            const cardContainer = document.getElementById('dynamic-cards-container');
+            let cardCount = 0;
+            
+            document.getElementById('add-simple-card')?.addEventListener('click', function() {
+                cardCount++;
+                const card = LayoutUtils.createCard({
+                    title: `動的カード ${cardCount}`,
+                    content: `これは動的に生成されたカード ${cardCount} です。`,
+                    actions: [{
+                        text: '削除',
+                        className: 'btn btn--sm btn--danger',
+                        onClick: function() {
+                            card.remove();
+                        }
+                    }]
+                });
+                cardContainer.appendChild(card);
+            });
+            
+            document.getElementById('add-complex-card')?.addEventListener('click', function() {
+                cardCount++;
+                const card = LayoutUtils.createCard({
+                    title: `詳細カード ${cardCount}`,
+                    subtitle: 'サブタイトル付き',
+                    content: `これは詳細な情報を含む動的カード ${cardCount} です。JavaScriptで生成されました。`,
+                    variant: cardCount % 2 === 0 ? 'primary' : 'success',
+                    actions: [
+                        {
+                            text: '編集',
+                            className: 'btn btn--sm btn--secondary',
+                            onClick: function() {
+                                alert(`カード ${cardCount} を編集`);
+                            }
+                        },
+                        {
+                            text: '削除',
+                            className: 'btn btn--sm btn--danger',
+                            onClick: function() {
+                                card.remove();
+                            }
+                        }
+                    ]
+                });
+                cardContainer.appendChild(card);
+            });
+            
+            document.getElementById('clear-cards')?.addEventListener('click', function() {
+                cardContainer.innerHTML = '';
+                cardCount = 0;
+            });
+            
+            // テーブル行追加
+            let userCount = 5;
+            document.getElementById('add-table-row')?.addEventListener('click', function() {
+                const table = document.getElementById('user-table');
+                const names = ['鈴木', '高橋', '渡辺', '伊藤', '中村'];
+                const emails = ['suzuki', 'takahashi', 'watanabe', 'ito', 'nakamura'];
+                const statuses = [
+                    { text: 'アクティブ', class: 'success' },
+                    { text: '保留中', class: 'warning' },
+                    { text: '無効', class: 'danger' }
+                ];
+                
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                const randomEmail = emails[Math.floor(Math.random() * emails.length)];
+                const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                const today = new Date().toISOString().split('T')[0];
+                
+                const rowData = [
+                    String(userCount).padStart(3, '0'),
+                    `${randomName}${userCount}`,
+                    `${randomEmail}${userCount}@example.com`,
+                    today,
+                    {
+                        html: `<span class="table__cell--${randomStatus.class}">${randomStatus.text}</span>`,
+                        className: ''
+                    }
+                ];
+                
+                layoutComponent.addTableRow(table, rowData);
+                userCount++;
+                
+                // フッターの情報を更新
+                const info = document.querySelector('#user-table').closest('.table-container').querySelector('.table-container__info');
+                if (info && info.textContent.includes('全')) {
+                    const totalRows = document.querySelectorAll('#user-table tbody tr:not(.table__no-results)').length;
+                    info.textContent = `全 ${totalRows} 件`;
+                }
+            });
+            
+            // CSV エクスポート
+            document.getElementById('export-csv')?.addEventListener('click', function() {
+                const table = document.getElementById('user-table');
+                layoutComponent.exportTableToCSV(table, 'users.csv');
+            });
+            
+            // 動的メディアオブジェクト生成
+            const mediaContainer = document.getElementById('dynamic-media-container');
+            let mediaCount = 0;
+            
+            document.getElementById('add-media-object')?.addEventListener('click', function() {
+                mediaCount++;
+                const names = ['田中', '佐々木', '山田', '加藤', '吉田'];
+                const contents = [
+                    'これは動的に生成されたメディアオブジェクトです。',
+                    'JavaScriptで作成されたコンテンツです。',
+                    'ユーザーのアクションによって追加されました。',
+                    'メディアオブジェクトの例示コンテンツです。'
+                ];
+                
+                const randomName = names[Math.floor(Math.random() * names.length)] + mediaCount;
+                const randomContent = contents[Math.floor(Math.random() * contents.length)];
+                
+                const mediaObject = LayoutUtils.createMediaObject({
+                    title: randomName,
+                    content: randomContent,
+                    imageSize: '48px'
+                });
+                
+                // アバターを設定
+                const avatar = document.createElement('div');
+                avatar.className = 'demo-avatar';
+                avatar.textContent = randomName.charAt(0) + randomName.charAt(1);
+                
+                const mediaObjectDiv = mediaObject.querySelector('.media__object');
+                mediaObjectDiv.appendChild(avatar);
+                
+                mediaContainer.appendChild(mediaObject);
+                
+                // 区切り線を追加（最初の要素でなければ）
+                if (mediaCount > 1) {
+                    const hr = document.createElement('hr');
+                    hr.style.margin = 'var(--spacing-lg) 0';
+                    mediaContainer.insertBefore(hr, mediaObject);
+                }
+            });
+            
+            document.getElementById('clear-media-objects')?.addEventListener('click', function() {
+                mediaContainer.innerHTML = '';
+                mediaCount = 0;
+            });
+            
+            // イベントリスナーの例
+            document.addEventListener('tableSort', function(e) {
+                console.log('テーブルソート:', e.detail);
+            });
+            
+            document.addEventListener('tableSearch', function(e) {
+                console.log('テーブル検索:', e.detail);
+            });
+        });
+    </script>
+</body>
+</html>

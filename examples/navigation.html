@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ナビゲーション - 静的サイト用パーツライブラリ</title>
+    <meta name="description" content="ドロップダウン、タブ、パンくずリストなどのナビゲーション要素 - コピー&ペーストで使える実用的なUIパーツ">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components/buttons.css">
+    <link rel="stylesheet" href="../styles/components/navigation.css">
+    <style>
+        .demo-section {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background-color: var(--color-bg-light);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        
+        .demo-section h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-xl);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .demo-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+        }
+        
+        .code-example {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-base);
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+            margin-top: var(--spacing-md);
+        }
+        
+        .demo-container {
+            background: var(--color-bg-body);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-base);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .breadcrumb {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        /* タブサンプル用のコンテンツ */
+        .tab-content-sample {
+            padding: var(--spacing-md);
+            line-height: var(--line-height-base);
+        }
+        
+        .tab-content-sample h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-primary);
+        }
+        
+        /* メガメニューのサンプルコンテンツ */
+        .mega-menu-sample .mega-menu__content {
+            width: 600px;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <style>
+        /* デバッグ用のスタイル */
+        .dropdown__menu--show {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: translateY(0) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">ナビゲーション</h1>
+            <p class="header__description">
+                ドロップダウン、タブ、パンくずリストなどの様々なナビゲーション要素
+            </p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav__container">
+            <button class="nav__toggle" aria-label="メニューを開く" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a href="../index.html" class="nav__link">ホーム</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#dropdown" class="nav__link">ドロップダウン</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#tabs" class="nav__link">タブ</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#breadcrumb" class="nav__link">パンくず</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#pagination" class="nav__link">ページネーション</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#steps" class="nav__link">ステップ</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="main__container">
+            <div class="breadcrumb">
+                <a href="../index.html">ホーム</a> > <a href="../index.html#navigation">ナビゲーション</a> > ナビゲーション
+            </div>
+
+            <section id="dropdown" class="demo-section">
+                <h3>ドロップダウンメニュー</h3>
+                <p class="demo-description">
+                    クリックまたはホバーで展開する階層メニュー
+                </p>
+                
+                <div class="demo-container">
+                    <div class="demo-grid">
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">基本ドロップダウン</h4>
+                            <div class="dropdown">
+                                <button class="dropdown__toggle" aria-expanded="false" aria-haspopup="true">
+                                    アクション
+                                </button>
+                                <div class="dropdown__menu">
+                                    <a href="#" class="dropdown__item" data-value="edit">編集</a>
+                                    <a href="#" class="dropdown__item" data-value="copy">コピー</a>
+                                    <div class="dropdown__divider"></div>
+                                    <a href="#" class="dropdown__item" data-value="delete">削除</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">右寄せドロップダウン</h4>
+                            <div class="dropdown">
+                                <button class="dropdown__toggle" aria-expanded="false" aria-haspopup="true">
+                                    オプション
+                                </button>
+                                <div class="dropdown__menu dropdown__menu--right">
+                                    <div class="dropdown__header">設定</div>
+                                    <a href="#" class="dropdown__item">プロフィール</a>
+                                    <a href="#" class="dropdown__item">設定</a>
+                                    <div class="dropdown__divider"></div>
+                                    <a href="#" class="dropdown__item">ログアウト</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: var(--spacing-md);">無効項目あり</h4>
+                            <div class="dropdown">
+                                <button class="dropdown__toggle" aria-expanded="false" aria-haspopup="true">
+                                    ファイル
+                                </button>
+                                <div class="dropdown__menu">
+                                    <a href="#" class="dropdown__item">新規作成</a>
+                                    <a href="#" class="dropdown__item">開く</a>
+                                    <a href="#" class="dropdown__item dropdown__item--active">保存</a>
+                                    <button class="dropdown__item" disabled>印刷（無効）</button>
+                                    <div class="dropdown__divider"></div>
+                                    <a href="#" class="dropdown__item">終了</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="dropdown"&gt;
+  &lt;button class="dropdown__toggle" aria-expanded="false" aria-haspopup="true"&gt;
+    アクション
+  &lt;/button&gt;
+  &lt;div class="dropdown__menu"&gt;
+    &lt;a href="#" class="dropdown__item"&gt;編集&lt;/a&gt;
+    &lt;a href="#" class="dropdown__item"&gt;コピー&lt;/a&gt;
+    &lt;div class="dropdown__divider"&gt;&lt;/div&gt;
+    &lt;a href="#" class="dropdown__item"&gt;削除&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="tabs" class="demo-section">
+                <h3>タブナビゲーション</h3>
+                <p class="demo-description">
+                    コンテンツを切り替えるタブインターフェース
+                </p>
+                
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">水平タブ</h4>
+                    <div class="tabs tabs--primary">
+                        <div class="tabs__nav" role="tablist">
+                            <button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true" tabindex="0">
+                                概要
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                詳細
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                設定
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1" disabled>
+                                無効タブ
+                            </button>
+                        </div>
+                        <div class="tabs__content">
+                            <div class="tabs__panel tabs__panel--active" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>概要タブの内容</h4>
+                                    <p>ここには概要に関する情報が表示されます。タブをクリックすることで、異なるコンテンツに切り替わります。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>詳細タブの内容</h4>
+                                    <p>詳細な情報やより具体的な内容がここに表示されます。必要に応じて追加の情報を含めることができます。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>設定タブの内容</h4>
+                                    <p>各種設定項目やオプションがここに配置されます。ユーザーが設定を変更できるインターフェースを提供します。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>無効タブ</h4>
+                                    <p>このタブは無効化されているため、通常はアクセスできません。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">垂直タブ</h4>
+                    <div class="tabs tabs--vertical tabs--success">
+                        <div class="tabs__nav" role="tablist">
+                            <button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true" tabindex="0">
+                                ダッシュボード
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                アナリティクス
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                レポート
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                設定
+                            </button>
+                        </div>
+                        <div class="tabs__content">
+                            <div class="tabs__panel tabs__panel--active" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>ダッシュボード</h4>
+                                    <p>主要な指標やKPIを一覧で確認できるダッシュボードです。リアルタイムでデータが更新されます。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>アナリティクス</h4>
+                                    <p>詳細な分析データとチャートがここに表示されます。トレンドや傾向を把握できます。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>レポート</h4>
+                                    <p>生成されたレポートの一覧や、新しいレポートの作成機能がここにあります。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>設定</h4>
+                                    <p>システムの各種設定や、ユーザー固有の設定を変更できます。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-container">
+                    <h4 style="margin-bottom: var(--spacing-md);">ピルタブ</h4>
+                    <div class="tabs tabs--pills tabs--warning">
+                        <div class="tabs__nav" role="tablist">
+                            <button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true" tabindex="0">
+                                ホーム
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                サービス
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                会社概要
+                            </button>
+                            <button class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">
+                                お問い合わせ
+                            </button>
+                        </div>
+                        <div class="tabs__content">
+                            <div class="tabs__panel tabs__panel--active" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>ホームページ</h4>
+                                    <p>メインページの内容です。企業やサービスの概要を紹介します。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>サービス内容</h4>
+                                    <p>提供しているサービスの詳細な説明と特徴をご紹介します。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>会社情報</h4>
+                                    <p>会社の歴史、ビジョン、チーム情報などを掲載しています。</p>
+                                </div>
+                            </div>
+                            <div class="tabs__panel" role="tabpanel">
+                                <div class="tab-content-sample">
+                                    <h4>お問い合わせ</h4>
+                                    <p>ご質問やご相談はこちらからお気軽にお問い合わせください。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="tabs tabs--primary"&gt;
+  &lt;div class="tabs__nav" role="tablist"&gt;
+    &lt;button class="tabs__tab tabs__tab--active" role="tab" aria-selected="true"&gt;概要&lt;/button&gt;
+    &lt;button class="tabs__tab" role="tab" aria-selected="false"&gt;詳細&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tabs__content"&gt;
+    &lt;div class="tabs__panel tabs__panel--active" role="tabpanel"&gt;
+      概要の内容
+    &lt;/div&gt;
+    &lt;div class="tabs__panel" role="tabpanel"&gt;
+      詳細の内容
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="breadcrumb" class="demo-section">
+                <h3>パンくずリスト</h3>
+                <p class="demo-description">
+                    階層ナビゲーションとユーザーの現在位置表示
+                </p>
+                
+                <div class="demo-container">
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-sm);">デフォルトセパレーター</h4>
+                        <nav class="breadcrumb" aria-label="パンくずナビゲーション">
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">ホーム</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">カテゴリ</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">サブカテゴリ</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+                                現在のページ
+                            </div>
+                        </nav>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-sm);">スラッシュセパレーター</h4>
+                        <nav class="breadcrumb breadcrumb--slash" aria-label="パンくずナビゲーション">
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">ホーム</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">製品</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">電子機器</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+                                スマートフォン
+                            </div>
+                        </nav>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-lg);">
+                        <h4 style="margin-bottom: var(--spacing-sm);">シェブロンセパレーター</h4>
+                        <nav class="breadcrumb breadcrumb--chevron" aria-label="パンくずナビゲーション">
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">マイページ</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">注文履歴</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+                                注文詳細
+                            </div>
+                        </nav>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-sm);">アローセパレーター</h4>
+                        <nav class="breadcrumb breadcrumb--arrow" aria-label="パンくずナビゲーション">
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">管理画面</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">ユーザー管理</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item">
+                                <a href="#" class="breadcrumb__link">ユーザー一覧</a>
+                            </div>
+                            <span class="breadcrumb__separator"></span>
+                            <div class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+                                ユーザー詳細
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;nav class="breadcrumb" aria-label="パンくずナビゲーション"&gt;
+  &lt;div class="breadcrumb__item"&gt;
+    &lt;a href="#" class="breadcrumb__link"&gt;ホーム&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;span class="breadcrumb__separator"&gt;&lt;/span&gt;
+  &lt;div class="breadcrumb__item"&gt;
+    &lt;a href="#" class="breadcrumb__link"&gt;カテゴリ&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;span class="breadcrumb__separator"&gt;&lt;/span&gt;
+  &lt;div class="breadcrumb__item breadcrumb__item--active" aria-current="page"&gt;
+    現在のページ
+  &lt;/div&gt;
+&lt;/nav&gt;
+                </div>
+            </section>
+
+            <section id="steps" class="demo-section">
+                <h3>ステップナビゲーション</h3>
+                <p class="demo-description">
+                    進行状況を示すステップインジケーター
+                </p>
+                
+                <div class="demo-container">
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">5ステップの進行状況（3ステップ目）</h4>
+                        <div class="steps" id="demo-steps">
+                            <div class="steps__step steps__step--completed">
+                                <div class="steps__number">1</div>
+                                <div class="steps__label">アカウント作成</div>
+                            </div>
+                            <div class="steps__step steps__step--completed">
+                                <div class="steps__number">2</div>
+                                <div class="steps__label">プロフィール設定</div>
+                            </div>
+                            <div class="steps__step steps__step--active">
+                                <div class="steps__number">3</div>
+                                <div class="steps__label">支払い情報</div>
+                            </div>
+                            <div class="steps__step">
+                                <div class="steps__number">4</div>
+                                <div class="steps__label">確認</div>
+                            </div>
+                            <div class="steps__step">
+                                <div class="steps__number">5</div>
+                                <div class="steps__label">完了</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: var(--spacing-lg); text-align: center;">
+                            <button class="btn btn--secondary" id="prev-step" disabled>前のステップ</button>
+                            <button class="btn btn--primary" id="next-step">次のステップ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="steps"&gt;
+  &lt;div class="steps__step steps__step--completed"&gt;
+    &lt;div class="steps__number"&gt;1&lt;/div&gt;
+    &lt;div class="steps__label"&gt;アカウント作成&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="steps__step steps__step--active"&gt;
+    &lt;div class="steps__number"&gt;2&lt;/div&gt;
+    &lt;div class="steps__label"&gt;設定&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="steps__step"&gt;
+    &lt;div class="steps__number"&gt;3&lt;/div&gt;
+    &lt;div class="steps__label"&gt;完了&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="pagination" class="demo-section">
+                <h3>ページネーション</h3>
+                <p class="demo-description">
+                    大量のコンテンツを分割表示するページネーション
+                </p>
+                
+                <div class="demo-container">
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">基本ページネーション</h4>
+                        <nav class="pagination" aria-label="ページネーション">
+                            <a href="#" class="pagination__item pagination__item--prev pagination__item--disabled">前へ</a>
+                            <a href="#" class="pagination__item pagination__item--active" data-page="1">1</a>
+                            <a href="#" class="pagination__item" data-page="2">2</a>
+                            <a href="#" class="pagination__item" data-page="3">3</a>
+                            <a href="#" class="pagination__item" data-page="4">4</a>
+                            <a href="#" class="pagination__item" data-page="5">5</a>
+                            <a href="#" class="pagination__item pagination__item--next" data-page="2">次へ</a>
+                        </nav>
+                    </div>
+
+                    <div style="margin-bottom: var(--spacing-xl);">
+                        <h4 style="margin-bottom: var(--spacing-md);">省略表示付きページネーション</h4>
+                        <nav class="pagination" aria-label="ページネーション">
+                            <a href="#" class="pagination__item pagination__item--prev">前へ</a>
+                            <a href="#" class="pagination__item" data-page="1">1</a>
+                            <span class="pagination__item pagination__item--disabled">...</span>
+                            <a href="#" class="pagination__item" data-page="8">8</a>
+                            <a href="#" class="pagination__item" data-page="9">9</a>
+                            <a href="#" class="pagination__item pagination__item--active" data-page="10">10</a>
+                            <a href="#" class="pagination__item" data-page="11">11</a>
+                            <a href="#" class="pagination__item" data-page="12">12</a>
+                            <span class="pagination__item pagination__item--disabled">...</span>
+                            <a href="#" class="pagination__item" data-page="20">20</a>
+                            <a href="#" class="pagination__item pagination__item--next">次へ</a>
+                        </nav>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: var(--spacing-md);">動的ページネーション（JavaScript生成）</h4>
+                        <div id="dynamic-pagination-container"></div>
+                        <div style="margin-top: var(--spacing-md); text-align: center;">
+                            <label for="current-page">現在のページ: </label>
+                            <input type="number" id="current-page" min="1" max="15" value="7" style="width: 60px; padding: 4px; margin: 0 8px;">
+                            <label for="total-pages">総ページ数: </label>
+                            <input type="number" id="total-pages" min="1" max="100" value="15" style="width: 60px; padding: 4px; margin: 0 8px;">
+                            <button class="btn btn--sm btn--primary" id="generate-pagination">生成</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;nav class="pagination" aria-label="ページネーション"&gt;
+  &lt;a href="#" class="pagination__item pagination__item--prev"&gt;前へ&lt;/a&gt;
+  &lt;a href="#" class="pagination__item pagination__item--active" data-page="1"&gt;1&lt;/a&gt;
+  &lt;a href="#" class="pagination__item" data-page="2"&gt;2&lt;/a&gt;
+  &lt;a href="#" class="pagination__item" data-page="3"&gt;3&lt;/a&gt;
+  &lt;a href="#" class="pagination__item pagination__item--next"&gt;次へ&lt;/a&gt;
+&lt;/nav&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>メガメニュー</h3>
+                <p class="demo-description">
+                    大規模なサイトで使用する多階層のメニューシステム
+                </p>
+                
+                <div class="demo-container">
+                    <div class="mega-menu mega-menu-sample">
+                        <button class="mega-menu__trigger dropdown__toggle">
+                            製品・サービス
+                        </button>
+                        <div class="mega-menu__content">
+                            <div class="mega-menu__grid">
+                                <div class="mega-menu__column">
+                                    <h3 class="mega-menu__title">Webサービス</h3>
+                                    <a href="#" class="mega-menu__link">ECサイト構築</a>
+                                    <a href="#" class="mega-menu__link">CMS開発</a>
+                                    <a href="#" class="mega-menu__link">Webアプリ開発</a>
+                                    <a href="#" class="mega-menu__link">API開発</a>
+                                </div>
+                                <div class="mega-menu__column">
+                                    <h3 class="mega-menu__title">モバイルアプリ</h3>
+                                    <a href="#" class="mega-menu__link">iOS アプリ</a>
+                                    <a href="#" class="mega-menu__link">Android アプリ</a>
+                                    <a href="#" class="mega-menu__link">ハイブリッドアプリ</a>
+                                    <a href="#" class="mega-menu__link">PWA開発</a>
+                                </div>
+                                <div class="mega-menu__column">
+                                    <h3 class="mega-menu__title">インフラ・運用</h3>
+                                    <a href="#" class="mega-menu__link">クラウド移行</a>
+                                    <a href="#" class="mega-menu__link">DevOps支援</a>
+                                    <a href="#" class="mega-menu__link">監視・運用</a>
+                                    <a href="#" class="mega-menu__link">セキュリティ</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="mega-menu"&gt;
+  &lt;button class="mega-menu__trigger"&gt;製品・サービス&lt;/button&gt;
+  &lt;div class="mega-menu__content"&gt;
+    &lt;div class="mega-menu__grid"&gt;
+      &lt;div class="mega-menu__column"&gt;
+        &lt;h3 class="mega-menu__title"&gt;カテゴリ1&lt;/h3&gt;
+        &lt;a href="#" class="mega-menu__link"&gt;リンク1&lt;/a&gt;
+        &lt;a href="#" class="mega-menu__link"&gt;リンク2&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                &copy; 2024 静的サイト用パーツライブラリ - コピー&ペーストで使える実用的なUIコンポーネント
+            </p>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/components/buttons.js"></script>
+    <script src="../scripts/components/navigation.js"></script>
+    <script>
+        // ページ固有のJavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            let navComponent;
+            try {
+                navComponent = new NavigationComponent();
+            } catch (error) {
+                console.error('NavigationComponent initialization error:', error);
+            }
+            
+            // ステップナビゲーションのデモ
+            let currentStep = 2; // 3ステップ目（0ベース）
+            const stepsContainer = document.getElementById('demo-steps');
+            const prevBtn = document.getElementById('prev-step');
+            const nextBtn = document.getElementById('next-step');
+            
+            const updateStepButtons = () => {
+                prevBtn.disabled = currentStep === 0;
+                nextBtn.disabled = currentStep === 4;
+            };
+            
+            prevBtn?.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    NavigationUtils.updateSteps(stepsContainer, currentStep);
+                    updateStepButtons();
+                }
+            });
+            
+            nextBtn?.addEventListener('click', () => {
+                if (currentStep < 4) {
+                    currentStep++;
+                    NavigationUtils.updateSteps(stepsContainer, currentStep);
+                    updateStepButtons();
+                }
+            });
+            
+            updateStepButtons();
+            
+            // 動的ページネーション生成
+            const generatePaginationBtn = document.getElementById('generate-pagination');
+            const paginationContainer = document.getElementById('dynamic-pagination-container');
+            const currentPageInput = document.getElementById('current-page');
+            const totalPagesInput = document.getElementById('total-pages');
+            
+            const generatePagination = () => {
+                const currentPage = parseInt(currentPageInput.value) || 1;
+                const totalPages = parseInt(totalPagesInput.value) || 10;
+                
+                const pagination = NavigationUtils.generatePagination(currentPage, totalPages, {
+                    maxVisible: 5
+                });
+                
+                paginationContainer.innerHTML = '';
+                paginationContainer.appendChild(pagination);
+                
+                // 生成されたページネーションにイベントリスナーを追加
+                navComponent.initPagination();
+            };
+            
+            generatePaginationBtn?.addEventListener('click', generatePagination);
+            
+            // 初期ページネーションを生成
+            generatePagination();
+            
+            // ドロップダウン選択イベント
+            document.addEventListener('dropdownSelect', (e) => {
+                console.log('ドロップダウンで選択:', e.detail);
+                alert(`選択されたアイテム: ${e.detail.value}`);
+            });
+            
+            // タブ切り替えイベント
+            document.addEventListener('tabChange', (e) => {
+                console.log('タブが切り替わりました:', e.detail);
+            });
+            
+            // ページ変更イベント
+            document.addEventListener('pageChange', (e) => {
+                console.log('ページが変更されました:', e.detail);
+                alert(`ページ ${e.detail.page} に移動しました`);
+            });
+        });
+    </script>
+</body>
+</html>

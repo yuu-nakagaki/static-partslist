@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フォーム要素 - 静的サイト用パーツライブラリ</title>
+    <meta name="description" content="入力フィールド、チェックボックス、ラジオボタンなどのフォーム要素 - コピー&ペーストで使える実用的なUIパーツ">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components/buttons.css">
+    <link rel="stylesheet" href="../styles/components/forms.css">
+    <style>
+        .demo-section {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            background-color: var(--color-bg-light);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        
+        .demo-section h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-xl);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--spacing-sm);
+        }
+        
+        .demo-description {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-style: italic;
+        }
+        
+        .code-example {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-base);
+            font-family: 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+            margin-top: var(--spacing-md);
+        }
+        
+        .form-demo {
+            background: var(--color-bg-body);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-base);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .breadcrumb {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breadcrumb a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* パスワード強度インジケーター */
+        .password-strength {
+            margin-top: var(--spacing-xs);
+            height: 4px;
+            background-color: var(--color-border-light);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .password-strength__bar {
+            height: 100%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+            width: 0;
+            background-color: var(--color-danger);
+        }
+        
+        .password-strength__bar--weak { background-color: var(--color-danger); }
+        .password-strength__bar--fair { background-color: var(--color-warning); }
+        .password-strength__bar--good { background-color: var(--color-info); }
+        .password-strength__bar--strong { background-color: var(--color-success); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__title">フォーム要素</h1>
+            <p class="header__description">
+                入力フィールド、チェックボックス、ラジオボタンなどの様々なフォーム要素
+            </p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="nav__container">
+            <button class="nav__toggle" aria-label="メニューを開く" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav__list">
+                <li class="nav__item">
+                    <a href="../index.html" class="nav__link">ホーム</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#inputs" class="nav__link">入力フィールド</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#checkboxes" class="nav__link">チェックボックス</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#radios" class="nav__link">ラジオボタン</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#switches" class="nav__link">スイッチ</a>
+                </li>
+                <li class="nav__item">
+                    <a href="#validation" class="nav__link">バリデーション</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="main__container">
+            <div class="breadcrumb">
+                <a href="../index.html">ホーム</a> > <a href="../index.html#forms">フォーム要素</a> > フォーム要素
+            </div>
+
+            <section id="inputs" class="demo-section">
+                <h3>入力フィールド</h3>
+                <p class="demo-description">
+                    基本的なテキスト入力、パスワード、メール、数値などの入力フィールド
+                </p>
+                
+                <div class="form-demo">
+                    <form class="form">
+                        <div class="form__group">
+                            <label class="form__label" for="text-input">テキスト入力</label>
+                            <input type="text" id="text-input" class="form__input" placeholder="テキストを入力してください">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label form__label--required" for="email-input">メールアドレス</label>
+                            <input type="email" id="email-input" class="form__input" placeholder="example@email.com" required>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="password-input">パスワード</label>
+                            <div style="position: relative;">
+                                <input type="password" id="password-input" class="form__input" placeholder="パスワードを入力">
+                                <button type="button" data-password-toggle="password-input" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">👁️</button>
+                            </div>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="number-input">数値入力</label>
+                            <input type="number" id="number-input" class="form__input" placeholder="0" min="0" max="100">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="tel-input">電話番号</label>
+                            <input type="tel" id="tel-input" class="form__input" placeholder="03-1234-5678">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="url-input">URL</label>
+                            <input type="url" id="url-input" class="form__input" placeholder="https://example.com">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="date-input">日付</label>
+                            <input type="date" id="date-input" class="form__input">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__group"&gt;
+  &lt;label class="form__label form__label--required" for="email"&gt;メールアドレス&lt;/label&gt;
+  &lt;input type="email" id="email" class="form__input" placeholder="example@email.com" required&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>入力サイズ</h3>
+                <p class="demo-description">
+                    3つのサイズから選択可能
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label">小さいサイズ</label>
+                        <input type="text" class="form__input form__input--sm" placeholder="Small input">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label">標準サイズ</label>
+                        <input type="text" class="form__input" placeholder="Default input">
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label">大きいサイズ</label>
+                        <input type="text" class="form__input form__input--lg" placeholder="Large input">
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;input type="text" class="form__input form__input--sm" placeholder="Small"&gt;
+&lt;input type="text" class="form__input" placeholder="Default"&gt;
+&lt;input type="text" class="form__input form__input--lg" placeholder="Large"&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>フローティングラベル</h3>
+                <p class="demo-description">
+                    入力時にラベルが上に移動するマテリアルデザインスタイル
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form-grid">
+                        <div class="form__group form__group--floating">
+                            <input type="text" id="floating-name" class="form__input" placeholder=" ">
+                            <label class="form__label" for="floating-name">お名前</label>
+                        </div>
+
+                        <div class="form__group form__group--floating">
+                            <input type="email" id="floating-email" class="form__input" placeholder=" ">
+                            <label class="form__label" for="floating-email">メールアドレス</label>
+                        </div>
+
+                        <div class="form__group form__group--floating">
+                            <input type="tel" id="floating-phone" class="form__input" placeholder=" ">
+                            <label class="form__label" for="floating-phone">電話番号</label>
+                        </div>
+
+                        <div class="form__group form__group--floating">
+                            <input type="text" id="floating-company" class="form__input" placeholder=" " value="既存の値">
+                            <label class="form__label" for="floating-company">会社名</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__group form__group--floating"&gt;
+  &lt;input type="text" id="floating-name" class="form__input" placeholder=" "&gt;
+  &lt;label class="form__label" for="floating-name"&gt;お名前&lt;/label&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>テキストエリア</h3>
+                <p class="demo-description">
+                    複数行のテキスト入力エリア
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label" for="message">メッセージ</label>
+                        <textarea id="message" class="form__textarea" placeholder="メッセージを入力してください" rows="4"></textarea>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="auto-resize">自動リサイズ</label>
+                        <textarea id="auto-resize" class="form__textarea" data-auto-resize placeholder="入力に応じて自動的に高さが調整されます" rows="2"></textarea>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="counter-textarea">文字数カウンター付き</label>
+                        <textarea id="counter-textarea" class="form__textarea" data-counter="200" maxlength="200" placeholder="最大200文字まで入力できます" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__group"&gt;
+  &lt;label class="form__label" for="message"&gt;メッセージ&lt;/label&gt;
+  &lt;textarea id="message" class="form__textarea" placeholder="メッセージを入力" rows="4"&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>セレクトボックス</h3>
+                <p class="demo-description">
+                    カスタムスタイルのドロップダウン選択
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form-grid">
+                        <div class="form__group">
+                            <label class="form__label" for="country">国を選択</label>
+                            <select id="country" class="form__select">
+                                <option value="">選択してください</option>
+                                <option value="jp">日本</option>
+                                <option value="us">アメリカ</option>
+                                <option value="gb">イギリス</option>
+                                <option value="fr">フランス</option>
+                                <option value="de">ドイツ</option>
+                            </select>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="size">サイズ</label>
+                            <select id="size" class="form__select" multiple size="4">
+                                <option value="xs">XS</option>
+                                <option value="s">S</option>
+                                <option value="m" selected>M</option>
+                                <option value="l">L</option>
+                                <option value="xl">XL</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__group"&gt;
+  &lt;label class="form__label" for="country"&gt;国を選択&lt;/label&gt;
+  &lt;select id="country" class="form__select"&gt;
+    &lt;option value=""&gt;選択してください&lt;/option&gt;
+    &lt;option value="jp"&gt;日本&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="checkboxes" class="demo-section">
+                <h3>チェックボックス</h3>
+                <p class="demo-description">
+                    カスタムデザインのチェックボックス
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label">興味のある分野</label>
+                        
+                        <label class="form__checkbox form__checkbox--primary">
+                            <input type="checkbox" class="form__checkbox-input" name="interests" value="web">
+                            <span class="form__checkbox-box"></span>
+                            <span class="form__checkbox-label">Web開発</span>
+                        </label>
+
+                        <label class="form__checkbox form__checkbox--success">
+                            <input type="checkbox" class="form__checkbox-input" name="interests" value="mobile" checked>
+                            <span class="form__checkbox-box"></span>
+                            <span class="form__checkbox-label">モバイルアプリ開発</span>
+                        </label>
+
+                        <label class="form__checkbox form__checkbox--danger">
+                            <input type="checkbox" class="form__checkbox-input" name="interests" value="design">
+                            <span class="form__checkbox-box"></span>
+                            <span class="form__checkbox-label">デザイン</span>
+                        </label>
+
+                        <label class="form__checkbox form__checkbox--warning">
+                            <input type="checkbox" class="form__checkbox-input" name="interests" value="marketing">
+                            <span class="form__checkbox-box"></span>
+                            <span class="form__checkbox-label">マーケティング</span>
+                        </label>
+
+                        <label class="form__checkbox">
+                            <input type="checkbox" class="form__checkbox-input" name="interests" value="other" disabled>
+                            <span class="form__checkbox-box"></span>
+                            <span class="form__checkbox-label">その他（無効）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;label class="form__checkbox form__checkbox--primary"&gt;
+  &lt;input type="checkbox" class="form__checkbox-input" name="interests" value="web"&gt;
+  &lt;span class="form__checkbox-box"&gt;&lt;/span&gt;
+  &lt;span class="form__checkbox-label"&gt;Web開発&lt;/span&gt;
+&lt;/label&gt;
+                </div>
+            </section>
+
+            <section id="radios" class="demo-section">
+                <h3>ラジオボタン</h3>
+                <p class="demo-description">
+                    単一選択用のラジオボタン
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label">性別</label>
+                        <div class="form__radio-group">
+                            <label class="form__radio form__radio--primary">
+                                <input type="radio" class="form__radio-input" name="gender" value="male">
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">男性</span>
+                            </label>
+
+                            <label class="form__radio form__radio--primary">
+                                <input type="radio" class="form__radio-input" name="gender" value="female">
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">女性</span>
+                            </label>
+
+                            <label class="form__radio form__radio--primary">
+                                <input type="radio" class="form__radio-input" name="gender" value="other">
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">その他</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label">プラン</label>
+                        <div class="form__radio-group form__radio-group--vertical">
+                            <label class="form__radio form__radio--success">
+                                <input type="radio" class="form__radio-input" name="plan" value="basic" checked>
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">ベーシック（無料）</span>
+                            </label>
+
+                            <label class="form__radio form__radio--warning">
+                                <input type="radio" class="form__radio-input" name="plan" value="pro">
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">プロ（¥1,000/月）</span>
+                            </label>
+
+                            <label class="form__radio form__radio--danger">
+                                <input type="radio" class="form__radio-input" name="plan" value="enterprise">
+                                <span class="form__radio-circle"></span>
+                                <span class="form__radio-label">エンタープライズ（¥5,000/月）</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__radio-group"&gt;
+  &lt;label class="form__radio form__radio--primary"&gt;
+    &lt;input type="radio" class="form__radio-input" name="gender" value="male"&gt;
+    &lt;span class="form__radio-circle"&gt;&lt;/span&gt;
+    &lt;span class="form__radio-label"&gt;男性&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="switches" class="demo-section">
+                <h3>スイッチ（トグル）ボタン</h3>
+                <p class="demo-description">
+                    ON/OFF切り替えのスイッチコンポーネント
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__switch">
+                            <input type="checkbox" class="form__switch-input" checked>
+                            <span class="form__switch-slider"></span>
+                            <span class="form__switch-label">通知を受け取る</span>
+                        </label>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__switch">
+                            <input type="checkbox" class="form__switch-input">
+                            <span class="form__switch-slider"></span>
+                            <span class="form__switch-label">ダークモード</span>
+                        </label>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__switch">
+                            <input type="checkbox" class="form__switch-input" disabled>
+                            <span class="form__switch-slider"></span>
+                            <span class="form__switch-label">自動保存（無効）</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;label class="form__switch"&gt;
+  &lt;input type="checkbox" class="form__switch-input" checked&gt;
+  &lt;span class="form__switch-slider"&gt;&lt;/span&gt;
+  &lt;span class="form__switch-label"&gt;通知を受け取る&lt;/span&gt;
+&lt;/label&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>ファイル入力</h3>
+                <p class="demo-description">
+                    カスタムスタイルのファイル選択ボタン
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label" for="single-file">単一ファイル</label>
+                        <label class="form__file">
+                            <input type="file" class="form__file-input" id="single-file">
+                            <span class="form__file-button">ファイルを選択</span>
+                        </label>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="multiple-files">複数ファイル</label>
+                        <label class="form__file">
+                            <input type="file" class="form__file-input" id="multiple-files" multiple>
+                            <span class="form__file-button">ファイルを選択</span>
+                        </label>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="image-only">画像のみ</label>
+                        <label class="form__file">
+                            <input type="file" class="form__file-input" id="image-only" accept="image/*">
+                            <span class="form__file-button">画像を選択</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;label class="form__file"&gt;
+  &lt;input type="file" class="form__file-input" multiple&gt;
+  &lt;span class="form__file-button"&gt;ファイルを選択&lt;/span&gt;
+&lt;/label&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>入力グループ</h3>
+                <p class="demo-description">
+                    アドオンテキストやボタンと組み合わせた入力フィールド
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label">価格</label>
+                        <div class="form__input-group">
+                            <span class="form__input-addon">¥</span>
+                            <input type="number" class="form__input" placeholder="0">
+                            <span class="form__input-addon">円</span>
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label">ウェブサイト</label>
+                        <div class="form__input-group">
+                            <span class="form__input-addon">https://</span>
+                            <input type="text" class="form__input" placeholder="example.com">
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label">検索</label>
+                        <div class="form__search">
+                            <input type="search" class="form__input" placeholder="検索キーワードを入力">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;div class="form__input-group"&gt;
+  &lt;span class="form__input-addon"&gt;¥&lt;/span&gt;
+  &lt;input type="number" class="form__input" placeholder="0"&gt;
+  &lt;span class="form__input-addon"&gt;円&lt;/span&gt;
+&lt;/div&gt;
+                </div>
+            </section>
+
+            <section id="validation" class="demo-section">
+                <h3>バリデーション機能</h3>
+                <p class="demo-description">
+                    リアルタイムバリデーションとエラー表示
+                </p>
+                
+                <div class="form-demo">
+                    <form class="form" data-validate>
+                        <div class="form__group">
+                            <label class="form__label form__label--required" for="validation-name">お名前</label>
+                            <input type="text" id="validation-name" class="form__input" data-validate="required|min:2" placeholder="山田太郎">
+                            <div class="form__help">2文字以上で入力してください</div>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label form__label--required" for="validation-email">メールアドレス</label>
+                            <input type="email" id="validation-email" class="form__input" data-validate="required|email" placeholder="example@email.com">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label form__label--required" for="validation-password">パスワード</label>
+                            <input type="password" id="validation-password" class="form__input" data-validate="required|min:8" placeholder="8文字以上">
+                            <div class="password-strength">
+                                <div class="password-strength__bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="validation-phone">電話番号</label>
+                            <input type="tel" id="validation-phone" class="form__input" data-validate="tel" placeholder="03-1234-5678">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__label" for="validation-url">ウェブサイト</label>
+                            <input type="url" id="validation-url" class="form__input" data-validate="url" placeholder="https://example.com">
+                        </div>
+
+                        <div class="form__group">
+                            <label class="form__checkbox">
+                                <input type="checkbox" class="form__checkbox-input" required>
+                                <span class="form__checkbox-box"></span>
+                                <span class="form__checkbox-label">利用規約に同意します</span>
+                            </label>
+                        </div>
+
+                        <div class="form__group">
+                            <button type="submit" class="btn btn--primary">送信</button>
+                            <button type="button" class="btn btn--secondary" id="reset-form">リセット</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="code-example">
+&lt;input type="email" class="form__input" data-validate="required|email" placeholder="example@email.com"&gt;
+
+&lt;script&gt;
+// バリデーションは自動的に動作します
+// カスタムバリデーターも追加可能
+&lt;/script&gt;
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h3>状態表示</h3>
+                <p class="demo-description">
+                    成功、エラー、無効状態の表示例
+                </p>
+                
+                <div class="form-demo">
+                    <div class="form__group">
+                        <label class="form__label">成功状態</label>
+                        <input type="text" class="form__input form__input--success" value="正しい入力">
+                        <div class="form__message form__message--success">✓ 入力内容が正しいです</div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label">エラー状態</label>
+                        <input type="text" class="form__input form__input--error" value="間違った入力">
+                        <div class="form__message form__message--error">× メールアドレスの形式が正しくありません</div>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label">無効状態</label>
+                        <input type="text" class="form__input" value="編集不可" disabled>
+                        <div class="form__help">この項目は編集できません</div>
+                    </div>
+                </div>
+
+                <div class="code-example">
+&lt;input type="text" class="form__input form__input--success" value="正しい入力"&gt;
+&lt;div class="form__message form__message--success"&gt;✓ 入力内容が正しいです&lt;/div&gt;
+
+&lt;input type="text" class="form__input form__input--error" value="間違った入力"&gt;
+&lt;div class="form__message form__message--error"&gt;× エラーメッセージ&lt;/div&gt;
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <p class="footer__text">
+                &copy; 2024 静的サイト用パーツライブラリ - コピー&ペーストで使える実用的なUIコンポーネント
+            </p>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script src="../scripts/components/buttons.js"></script>
+    <script src="../scripts/components/forms.js"></script>
+    <script>
+        // ページ固有のJavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // リセットボタンの機能
+            const resetBtn = document.getElementById('reset-form');
+            const form = document.querySelector('form[data-validate]');
+            const formComponent = new FormComponent();
+
+            resetBtn?.addEventListener('click', function() {
+                formComponent.resetForm(form);
+            });
+
+            // パスワード強度チェック
+            const passwordInput = document.getElementById('validation-password');
+            const strengthBar = document.querySelector('.password-strength__bar');
+
+            passwordInput?.addEventListener('input', function() {
+                const strength = FormUtils.checkPasswordStrength(this.value);
+                const widthPercentage = (strength.score / 5) * 100;
+                
+                strengthBar.style.width = `${widthPercentage}%`;
+                
+                // 強度に応じてクラスを設定
+                strengthBar.className = 'password-strength__bar';
+                if (strength.score >= 4) {
+                    strengthBar.classList.add('password-strength__bar--strong');
+                } else if (strength.score >= 3) {
+                    strengthBar.classList.add('password-strength__bar--good');
+                } else if (strength.score >= 2) {
+                    strengthBar.classList.add('password-strength__bar--fair');
+                } else {
+                    strengthBar.classList.add('password-strength__bar--weak');
+                }
+            });
+
+            // 電話番号の自動フォーマット
+            const telInput = document.getElementById('tel-input');
+            telInput?.addEventListener('input', function() {
+                this.value = FormUtils.normalizePhoneNumber(this.value);
+            });
+
+            // フォーム送信成功のデモ
+            form?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = formComponent.getFormData(this);
+                console.log('フォームデータ:', formData);
+                
+                alert('フォームが正常に送信されました！（デモ）\nコンソールでデータを確認してください。');
+            });
+        });
+    </script>
+</body>
+</html>
